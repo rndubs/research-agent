@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-11-30</title>
+<title>hexgen digest — 2026-12-01</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-11-30 · 11 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-01 · 12 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -228,6 +228,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2611.37262</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2611.41871">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.037</span>
+    <span class="card-title">Two-stage perception-first pipeline: Stage 1a has the VLM pick element types from a clo...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper quantifies the text-to-sketch gap for LLM generation of multibody simulation code across 12 open-weight VLMs on a 23-model, 115-task closed-loop benchmark verified by executability, graph isomorphism, parameter and trajectory checks. It proposes a perception-first pipeline where a closed-vocabulary element pre-selection feeds a code-agnostic intermediate representation that a separate coder LLM converts to code, doubling sketch-only success over direct generation (48.0% vs 23.9%). Ablations attribute the gain to the closed-vocabulary pre-selection rather than the JSON format, and robustness tests on scaling, rotation and hand-drawn sketches localize remaining failures to perception (topology and parameter reading).</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Several transferable mechanisms: (1) the ordered verifier cascade (executability -&gt; graph-isomorphism topology check -&gt; parameter check with search over valid node correspondences -&gt; trajectory/output check) is a clean template for decomposing hexgen&#39;s frozen-verifier failures into structural vs. parameter errors, and the isomorphism check handling symmetric correspondences maps to comparing generated vs. reference hexproj programs up to face relabeling; (2) the finding that a closed-vocabulary &#39;pre-selection&#39; step (first predict which command/element types are needed, then condition generation only on those) dramatically improves validity suggests a two-stage hexgen decoder that first predicts a command-type set / program sketch and then masks the decoder vocabulary accordingly; (3) the free-text-vs-JSON result is a caution that imposing a rigid output schema can cost accuracy unless the model&#39;s choices are first narrowed; (4) the rotation-robustness drop is another data point that orientation sensitivity is a real failure mode in geometric perception.</dd>
+    <dt>Additional context</dt>
+    <dd>This is an LLM/VLM prompting paper, not a trained decoder, so the gains come from pipeline decomposition rather than learning; transfer to a 27M graph-transformer is by analogy (sketch-then-fill / type pre-selection as a constrained-decoding prior). The error taxonomy (execution error vs wrong topology vs wrong parameters) is directly reusable for hexgen failure analysis. Relates to sketch-then-fill program synthesis and to MecEng&#39;s graph-isomorphism evaluation. Notes future work on critic agents and learning from execution feedback, aligned with verifier-in-the-loop training but not done here. Rotation robustness here is about image perception, not 3D equivariance.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.30</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.77</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2611.41871</span>
   </div>
 </a>
 
