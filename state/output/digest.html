@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-03</title>
+<title>hexgen digest — 2026-12-04</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-03 · 13 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-04 · 12 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -128,32 +128,6 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2611.34928">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.081</span>
-    <span class="card-title">DART starts from a rejected greedy trace, has the model segment it into reasoning steps...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper introduces DART, a trace-mining method that revisits rejected reasoning traces, branches at uncertain steps with deliberately diverse alternatives, and completes them to find verifier-accepted traces. At a matched number of generated traces it recovers 37% more greedy-unsolved DeepMath-103K problems than MC sampling at about 30% lower cost per accepted trace. SFT of Llama-3.1-8B-Instruct on DART-mined traces gives the best point estimate in five of six MATH-500/AIME evaluations.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Directly maps to hexgen&#39;s rejection-sampled SFT/repair-distillation loop: when all best-of-N programs fail the frozen verifier, take a failed rollout, rank its DSL commands by position-weighted model uncertainty (G-NLL), resample a deliberately different command at the top-ranked step, and greedily complete — a cheap way to recover verified programs for hard (especially real-CAD, out-of-distribution) parts that pure best-of-N never solves. The analogue of &#39;reference-answer guidance&#39; is the template-derived or inverse-factory ground-truth program, which can condition the alternative command during data mining. Segmentation is trivial in a DSL (command boundaries), removing DART&#39;s LLM segmentation step.</dd>
-    <dt>Additional context</dt>
-    <dd>The &#39;meta-thought&#39; alternative proposal relies on an instruction-following LLM; for a 27M decoder, replace with constrained resampling (e.g., exclude the original token / top-k alternatives at that command). The coverage argument (1-(1-q)^k) is the same reason hexgen best-of-N stalls on hard parts. Apple/JKU workshop paper; no released code link found in text (only Math-Verify). Complements BRIAR (also tonight) which does branching at bifurcation points during RL.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.55</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.84</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.52</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2611.34928</span>
-  </div>
-</a>
-
-<a class="card"
    href="https://arxiv.org/abs/2611.37679">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.068</span>
@@ -176,6 +150,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2611.37679</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.06015">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.053</span>
+    <span class="card-title">CADAgentBench: 200 tasks grounded in real industrial parts and published standards (dim...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper introduces CADAgentBench, an agentic benchmark for end-to-end mechanical engineering workflows spanning closed-ended drawing reconstruction and open-ended structural design optimization, with interactive sandboxes and an isolated rule-based verifier. It benchmarks 11 frontier LLM agents, the best reaching 75.0% overall, and its trajectory analysis finds that dense drawings remain hard and that design agents overfit visible in-loop checks and fail held-out final verification.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>(1) Direct lesson for our frozen verifier / best-of-N and rejection-sampled SFT: optimizing against visible checks leads to solutions that barely pass (median margin 1.06) and fail held-out checks - supports keeping a held-out verifier slice (e.g. stricter quality bounds or unseen checks) to detect overfitting in self-improvement loops. (2) Design pattern of a verifier that returns rich diagnostics (location of failure, which gate failed) rather than a scalar - useful for repair/edit distillation where the model must learn to fix broken rollouts. (3) Real-industrial-part CAD tasks and the LLM-agent CadQuery authoring traces are a possible source of real B-rep parts / agent-authored programs to probe our synthetic-to-real domain gap. (4) Observation that strong agents self-verify extensively before submission supports verifier-in-the-loop generation.</dd>
+    <dt>Additional context</dt>
+    <dd>Agents author CadQuery/build123d CAD scripts, not hex-mesh programs, so it is a methodological analogue rather than a drop-in. The verifier itself meshes with Gmsh (tet), not hex. Note the paper&#39;s own LLM usage statement says LLMs assisted with data sourcing and task conversion. Benchmark is public at cadagentbench.github.io.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.40</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.54</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.74</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.06015</span>
   </div>
 </a>
 
@@ -336,54 +336,28 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2611.34746">
+   href="https://arxiv.org/abs/2612.06105">
   <div class="card-head">
-    <span class="badge" title="composite RICE score">0.024</span>
-    <span class="card-title">Briar builds on-policy, discourse-segmented reasoning trees, expanding nodes along a UC...</span>
+    <span class="badge" title="composite RICE score">0.010</span>
+    <span class="card-title">DuetCrafter: an LLM agent builds a typed assembly graph (parent-child fit/slot/hang edg...</span>
   </div>
   <dl class="fields">
     <dt>Contributions</dt>
-    <dd>The paper shows that the prefix pass probability under an on-policy verifier is a bounded Doob martingale whose step-credit variance is conserved and vanishes at derailed and absorbed boundaries. Building on this, it proposes Briar, a tree-structured RLVR framework that steers branching toward unresolved decision points, computes exact linear-time posterior node values via RTS smoothing, and applies conciseness advantages only post-absorption. Across four 1.7B-8B backbones and five reasoning benchmarks it reports accuracy gains over DAPO with shorter responses and fewer GPU-hours.</dd>
+    <dd>The paper presents DuetCrafter, a hybrid agentic 3D modeling framework that treats native 3D generation as a first-class primitive alongside procedural modeling. It combines a whole-to-part multi-view visual planner, agent-accessible geometric tools (contact-region alignment and penetration-guided ARAP deformation), and an orchestrator with typed assembly relations and dependency-aware execution. It reports outperforming both 3D-code agents and part-level generation models on geometric quality, aesthetics and image alignment.</dd>
     <dt>Applicable to our work</dt>
-    <dd>Hexgen programs are verified by a frozen, deterministic checker, so the prefix pass probability V(prefix) of a partial DSL program is exactly the quantity Briar models. Transferable pieces: (1) branch best-of-N/beam search at program-prefix &#39;bifurcation points&#39; (estimated pass rate in ~[0.15,0.85]) instead of sampling N full programs from scratch, which concentrates compute on the command where validity is decided; (2) RTS tree smoothing as a cheap, principled estimator of per-prefix value from a handful of verified rollouts, usable as training targets for a value/critic head that guides decoding; (3) natural segmentation at DSL command boundaries replaces discourse segmentation. The conciseness/absorption part maps loosely to element-budget or program-length regularization.</dd>
+    <dd>Two borrowable mechanisms: (1) the explicit typed structural plan (assembly graph with typed relations and precedence constraints: parent-before-child) generated before geometry, analogous to emitting a block/sweep decomposition plan before low-level hexproj commands, which could make decoder outputs more structurally valid; (2) the generate -&gt; machine check (mesh-integrity gate) -&gt; explicit retain/reject loop with hybrid routing, analogous to routing parts the template labeler handles to deterministic programs and the rest to the neural decoder, as an LLM-agent authoring pipeline for training data (care-area 6).</dd>
     <dt>Additional context</dt>
-    <dd>Developed for multi-thousand-token LLM math reasoning with RL (DAPO baseline), whereas hexgen is a 27M supervised model with short programs; the RL policy-update machinery is the least transferable part, but the frontier-selection and value-smoothing components can be used purely at data-generation/search time. Results are against RLVR baselines on public math benchmarks; no code link found in the text. Related to VinePPO / TreeRL lines of prefix-value estimation.</dd>
+    <dd>Tangential: domain is artistic free-form asset creation judged by VLMs, so the verifier is perceptual rather than formal. Value is mostly as an example of hybrid procedural+learned generation and plan-then-generate orchestration. Cites CADSmith (multi-agent CAD generation with programmatic geometric validation, arXiv 2603.26512), which may be more directly relevant to verifier-in-the-loop CAD program generation.</dd>
   </dl>
   <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.45</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.52</span></span>
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.36</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.65</span></span>
     <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
   </div>
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
-    <span class="pid">2611.34746</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2611.34319">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.023</span>
-    <span class="card-title">PostMesh post-trains the flow-based MeshFlow generator on its own samples via LoRA. Eac...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>PostMesh is presented as the first post-training method for a diffusion- or flow-based artist-mesh generator, self-training on its own samples without any artist meshes. It contributes an artistic mesh reward combining input-consistency and artist-structure terms, and a gating algorithm plus multi-negative flow preference optimisation that converts rewards into weighted preference pairs. After short LoRA post-training it is comparable to or better than slow autoregressive generators on most artist-mesh quality metrics at 2.53 s per mesh.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Two transferable mechanisms for hexgen&#39;s verifier-in-the-loop flywheel: (1) the finding that preference optimisation over own samples beats rejection-sampled imitation (RAFT made outputs worse; reward-selected SFT lost most of the structural gain) is a direct caution for hexgen&#39;s planned best-of-N SFT — use verifier-passing vs failing programs from the same B-rep as multi-negative DPO pairs; (2) group-relative gating (reject samples that are outliers relative to the same input&#39;s group on fidelity/flipped faces/decode failure) maps onto hexgen&#39;s verifier signals (inverted elements, scaled Jacobian, boundary fidelity), giving a graded reward instead of pass/fail. Also a neural quad-dominant mesh generation reference point.</dd>
-    <dt>Additional context</dt>
-    <dd>Operates on triangle/quad surface meshes with a flow model, not volumetric hex meshes or programs; the reward terms (silhouette IoU, valence, slivers) do not map one-to-one to hex quality. Multi-negative DPO applies equally to autoregressive token likelihoods (cf. DeepMesh, Mesh-RFT DPO). No code link found in the text.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.40</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.54</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.52</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2611.34319</span>
+    <span class="pid">2612.06105</span>
   </div>
 </a>
 
