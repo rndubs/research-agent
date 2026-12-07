@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-06</title>
+<title>hexgen digest — 2026-12-07</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-06 · 12 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-07 · 15 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -202,6 +202,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.03822</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.07252">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.042</span>
+    <span class="card-title">Treat negative log-likelihood as an energy E and estimate a local entropy S_loc (for au...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper explains why raw likelihood conflates sample quality with the local multiplicity of plausible states and proposes an entropy-corrected likelihood score interpretable as a pointwise free energy. It shows that this score selects higher-quality samples than raw likelihood across energy-based, autoregressive and diffusion models on images, text and proteins, and that valid samples lie on an approximately linear energy-entropy band.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Best-of-N reranking: hexgen candidates can be ordered by F = mean surprisal - lambda * mean next-token entropy (both free from the decoder&#39;s logits) before running the more expensive verifier, or used as a tie-breaker among verifier-passing programs. Raw log-prob ranking likely favors short/low-entropy templated programs (template-labeled real parts), a bias this corrects. The energy-entropy band fitted on inverse-factory data could also flag out-of-distribution real parts.</dd>
+    <dt>Additional context</dt>
+    <dd>Cheap to try: needs only per-step entropies already computed during sampling. Verifier pass rate is the real quality judge here, so the benefit is in ordering/early-stopping best-of-N and in diagnosing domain shift, not replacing the verifier. Evidence is on generic generation tasks, not structured program synthesis.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.30</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.43</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.07252</span>
   </div>
 </a>
 
@@ -310,6 +336,32 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.07265">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.031</span>
+    <span class="card-title">Diagnose plausibility bias with a probe that holds correctness fixed while varying plau...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper shows that existing GUI grounding verifiers track plausibility rather than correctness and accept many plausible-but-incorrect predictions. It attributes this to supervision and removes it by training the same 2B verifier against plausible-yet-wrong negatives, improving held-out AUROC. It also introduces a correctness-gated correction layer that only overrides the base prediction under asymmetric confidence conditions.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>If hexgen adds a learned critic/value model to pre-rank or prune best-of-N programs (or program prefixes) before the frozen verifier, train it on hard negatives: near-miss programs that look like valid ones (e.g. single-token face-pointer swaps, off-by-one coordinates) but fail the verifier, rather than random corruptions. The asymmetric gated-override rule is also a template for when a critic should replace the model&#39;s top beam.</dd>
+    <dt>Additional context</dt>
+    <dd>Our final verifier is frozen and machine-checkable, so the plausibility-bias problem only applies to any learned surrogate (cheap pre-filter, value head for search). The hard-negative mining recipe is generic; the GUI domain itself is irrelevant. Inverse-factory mutations of valid programs are a natural source of plausible-yet-wrong negatives.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.35</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.54</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.66</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.07265</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.03882">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.027</span>
@@ -332,6 +384,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.03882</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.07676">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.020</span>
+    <span class="card-title">MinRSI: recursive self-improvement of Qwen2.5-Math-1.5B directly from the base model us...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper shows that a minimalist outcome-only RL self-improvement loop (MinRSI) using binary answer verification, LoRA and Dr. GRPO matches a scaffolded supervised self-training pipeline&#39;s terminal accuracy at roughly a tenth of the compute and surpasses it after 15 generations. It characterizes stability limits such as entropy contraction and reports that programmatic reasoning behaviours emerge transiently.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Evidence that an outcome-only loop with a binary verifier reward (our frozen verifier = pass/fail) plus GRPO can keep improving a policy without a learned reward model; suggests fine-tuning hexgen after imitation with GRPO on verifier pass/fail over best-of-N groups, using uniform sampling over B-rep families and monitoring entropy contraction as an early-instability signal.</dd>
+    <dt>Additional context</dt>
+    <dd>Setting is a 1.5B LLM with strong priors enabling zero-SFT RL; hexgen is a 27M model that will need its imitation warm start, and verifier pass-rates near zero on hard real parts would give sparse group rewards. Treat as supporting evidence for verifier-in-the-loop RL rather than a directly portable recipe.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.45</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.60</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.45</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.07676</span>
   </div>
 </a>
 
