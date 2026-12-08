@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-07</title>
+<title>hexgen digest — 2026-12-08</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,58 +98,32 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-07 · 15 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-08 · 14 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
-   href="https://arxiv.org/abs/2611.37420">
+   href="https://arxiv.org/abs/2612.11712">
   <div class="card-head">
-    <span class="badge" title="composite RICE score">0.090</span>
-    <span class="card-title">Abra-CAD reads candidate construction tools (extrusions, defeatured-body extrusions, ho...</span>
+    <span class="badge" title="composite RICE score">0.058</span>
+    <span class="card-title">A vision-language model trained in two stages: supervised fine-tuning on 617K image-3D-...</span>
   </div>
   <dl class="fields">
     <dt>Contributions</dt>
-    <dd>The paper introduces Abra-CAD, which recovers CAD programs from a B-rep by deriving an extended set of construction tools (holes, fillets, chamfers, shells, defeatured bodies, beyond prior face extrusions/revolves) directly from target faces and searching only over their discrete combination. Candidate Boolean combinations are screened cheaply on inside/outside probe points before kernel replay, and a compact graph-transformer policy trained by expert iteration on its own successful constructions recovers programs the Boolean search misses. The same search extends to meshes, point clouds (via surface fitting and min-cut B-rep reconstruction, with a section-stack fallback) and orthographic drawings (via carving). It also proposes surface- and feature-level fidelity metrics (Oriented Surface Coverage, FeatR95) that expose details volume IoU misses.</dd>
+    <dd>The paper introduces GeoFunc, a unified general-purpose geometry language, and CAS-600K, a 617K image-3D-code corpus spanning 19.8K categories, plus the CAS-Bench benchmark. It trains Code-Any-Shape, a VLM that emits image-aligned 3D programs in a single forward pass via SFT followed by RL with hierarchical execution-grounded rewards. It claims to surpass frontier proprietary models and CAD-specific baselines in geometric accuracy while matching render-and-compare agents at under 1/200th of the cost.</dd>
     <dt>Applicable to our work</dt>
-    <dd>Highly transferable on several fronts: (1) its B-rep policy is a small graph transformer over face-adjacency graphs with Graphormer-style adjacency/hop/edge-attribute attention biases and pointer heads that select target faces (start face, then end face conditioned on start), masked to valid actions -- closely mirroring hexgen&#39;s architecture; (2) its expert-iteration recipe (imitate synthetic programs, then search fresh targets, keep only verifier-exact trajectories, NLL + KL-to-imitation regularizer) is a concrete, small-scale template for our rejection-sampled verifier-in-the-loop SFT flywheel; (3) best-first search ordered by conditional code length with sibling pooling and visited-state pruning is a drop-in alternative to plain best-of-N sampling for structural validity; (4) the cheap probe-point bitmask pre-screen before expensive kernel execution suggests a cheap proxy check before invoking the hex mesher/verifier; (5) the idea of reading numeric operands from input faces rather than predicting coordinates parallels and could extend our copy/pointer heads to shrink the coordinate vocabulary; (6) conditioning on the current partial solid&#39;s face graph via cross-attention is an execution-guided decoding idea; (7) the synthetic-only-trained policy transferring to Fusion 360 and the defeaturing-first strategy speak to our domain gap.</dd>
+    <dd>The gated hierarchical reward (0 if invalid, partial if execution fails, geometry-graded otherwise) is a direct template for RL fine-tuning hexgen against our frozen verifier tiers (compile -&gt; zero inverted elements -&gt; quality/fidelity). Their DSL canonicalization to shorten programs and the finding that accuracy collapses with program length both bear on hexproj DSL design; their analysis of success on unseen program structures (76.7% vs 91.0%) is a useful domain-gap diagnostic to replicate.</dd>
     <dt>Additional context</dt>
-    <dd>The target is CSG/feature CAD programs judged by volume IoU, not hex-meshing, so the tool-derivation/Boolean-probe machinery does not transfer directly; the reusable parts are the policy architecture, expert-iteration training loop, and search strategy. Notable negative findings worth heeding: policy size scaling (2.74M to 125M) and several expert-iteration variants (partial credit, step contrast loss, anti-collapse) gave no clear gain; KL to imitation policy grows across rounds. Most recoveries come from non-learned Boolean search (1,431 of 1,492 on Gallery); the policy adds 61. No code link given. Related: Fusion 360 Gallery agent, zone graphs, Pointer-CAD, DreamCoder-style code-length search, CADENA/StepCAD execution-guided refinement.</dd>
+    <dd>Input is images, not B-rep graphs, and model is a large VLM vs our ~27M graph transformer, so only the training recipe (SFT then execution-gated RL) and DSL-design lessons transfer. Very low no-mesh rate suggests execution-gated RL strongly improves structural validity.</dd>
   </dl>
   <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.75</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">1.00</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.60</span></span>
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.60</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.72</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.67</span></span>
     <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
   </div>
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
-    <span class="pid">2611.37420</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2611.37679">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.068</span>
-    <span class="card-title">ChipArc: a Generator Agent drafts up to five independently verified RTL candidates; the...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper presents ChipArc, a multi-agent RTL generation/repair framework that separates LLM proposals from the accepted design: a deterministic controller uses the benchmark&#39;s native verifier to promote only strictly rank-improving candidates and logs every decision for model-free replay. It contributes a bounded search combining structured repair, limited side branches, and a fresh restart under one acceptance rule, plus a verifier-gated cross-task global memory of sanitized repair records shared among parallel agents. It reports state-of-the-art completion on CVDP (89/92) and ChipBench (38/43 mean) and shows the same loop extends to physical optimization of a GCD/RSA accelerator, where a bounded formal gate caught a protocol bug simulation missed.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Directly analogous to our verifier-in-the-loop setting (live problems 1 and 6): (a) convert our frozen hexmesh verifier&#39;s tiered checks (compiles -&gt; runs -&gt; zero inverted -&gt; Jacobian/aspect bounds -&gt; boundary fidelity -&gt; feature edges) into a deterministic lexicographic rank with a numeric tie-break, and use strict-improvement promotion to select/repair among best-of-N hexgen programs, giving a graded signal instead of a binary pass; (b) a cost-ordered verifier funnel (cheap compile/execute screens before expensive quality checks) to cut verification cost during best-of-N and rejection-sampled SFT; (c) the finding that a fresh restart beats prolonged repair of one rollout suggests resampling over deep local repair in our search; (d) logged (failed program, edit, rank delta) records are a natural source of repair/edit-distillation data for DAgger-style training, and a verifier-gated, sanitized memory of fix patterns could seed an LLM-agent authoring pipeline producing training programs for real CAD parts.</dd>
-    <dt>Additional context</dt>
-    <dd>Domain is hardware RTL with large general LLMs (Kimi K3, DeepSeek V3.2) acting as agents, not a trained small decoder, so the transferable content is the controller/search/verification discipline rather than any model architecture. Cross-task memory is in-context retrieval for LLM agents; for a 27M model it would only apply to an LLM-based data-authoring pipeline, or as a template for mining repair data. The paper says tool and artifacts are released but gives no code URL. Builds on the same group&#39;s KernelArc framework. Gains over baselines are modest (~4-5 tasks) and not compute-matched.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.50</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.72</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.57</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2611.37679</span>
+    <span class="pid">2612.11712</span>
   </div>
 </a>
 
@@ -232,28 +206,28 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2611.37262">
+   href="https://arxiv.org/abs/2612.11247">
   <div class="card-head">
-    <span class="badge" title="composite RICE score">0.040</span>
-    <span class="card-title">CAD-from-Code compiles parameterized executable recipes plus random seeds into validate...</span>
+    <span class="badge" title="composite RICE score">0.038</span>
+    <span class="card-title">Treat rows of an eigenbasis as a point cloud and use moment n-tuples (functions of row...</span>
   </div>
   <dl class="fields">
     <dt>Contributions</dt>
-    <dd>The paper introduces CAD-from-Code, a programmatic data engine that derives B-Rep geometry, engineering drawings, structured annotations and assemblies from shared recipes and seeds, with validation feedback guiding local regeneration and recipe/parameters/seed giving replayable provenance. It builds an 85-task benchmark (44 drawing-to-STEP, 28 annotation, 13 assembly) with a deterministic, judge-free offline evaluator built on CAD geometry kernels. Six LLM agents score 0.293-0.727 overall, and synthetic vs expert-designed reconstruction tasks yield strongly correlated model scores, supporting low-cost synthetic task generation.</dd>
+    <dd>The paper proves that moment n-tuples span exactly the subspace fixed by an eigenspace&#39;s symmetry group, so their rank certifies canonicalizability. Local moment n-tuples canonicalize all canonicalizable eigenspaces where MAP, FA-lap and OAP fail, and never return invalid bases. Used as a GNN positional encoding it matches existing accuracy while adding exact invariance and a certificate.</dd>
     <dt>Applicable to our work</dt>
-    <dd>Mostly as an analog to our inverse factory and frozen verifier: (1) constraint-coupled recipe sampling (require real overlap, no fragmentation, wall/clearance checks) to keep randomly sampled programs valid and non-degenerate, plus validation-driven local regeneration instead of whole-sample rejection; (2) recipe+params+seed+generator-version provenance for deterministic replay of synthetic (B-rep, program) pairs; (3) synthetic-vs-expert transfer check (rank correlation of model scores on synthetic vs real sets) as a cheap domain-gap diagnostic; (4) verifier design ideas: validity gate times graded score, Betti-number topology score, local keep-in/keep-out region IoU to catch local defects that global overlap hides, symmetry-aware matching for congruent instances (relevant to pointer orbit ambiguity), and complexity descriptors (face count, small-face fraction, planar orientation families) to measure synthetic-vs-real distribution gap.</dd>
+    <dd>B-rep face-adjacency graphs of mechanical parts are frequently highly symmetric (prisms, symmetric pockets), so Laplacian PEs in the hexgen graph-transformer encoder suffer exactly this degenerate-eigenspace ambiguity; certified canonicalization could give stable face positional encodings and also flag symmetric faces where pointer heads should treat faces as interchangeable.</dd>
     <dt>Additional context</dt>
-    <dd>This is a CAD data-engine/benchmark paper for LLM agents producing STEP via build123d, not a neural decoder or meshing paper; no hexahedral meshing, no learning method, no training experiments. Its value to hexgen is in synthetic-data generation hygiene and verifier/metric design. Note its parts are far larger (~189 B-Rep faces) than our 7-15 face regime. The linked anonymous repository is described as CAD task data, not code, so code_link left null (https://anonymous.4open.science/r/CAD-from-Code-BCF2/). Related works worth tracking: Zero-to-CAD (agentic million-scale program synthesis with validation gates), CAD-Recode, BenchCAD, CADTestBench.</dd>
+    <dd>Molecular benchmarks only; benefit on small (7-15 face) B-rep graphs is untested. Cheap to try as a drop-in PE swap.</dd>
   </dl>
   <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.40</span></span>
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
     <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.0</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.46</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.0</span></span>
   </div>
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
-    <span class="pid">2611.37262</span>
+    <span class="pid">2612.11247</span>
   </div>
 </a>
 
@@ -280,32 +254,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2611.41871</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2611.37246">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.036</span>
-    <span class="card-title">Training-free search pipeline: RANSAC-style primitive detectors (RANSAC-extrude, RANSAC...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper presents ICAD, a search-based mesh-to-CAD reconstruction method that needs no pre-trained models and runs on a desktop CPU. It contributes an SDF-based differentiable CAD kernel with analytic gradients that maps closely to CadQuery, a hypothesis-generation stage that detects primitives in the mesh and combines them into complete seed programs, and an evolutionary search that changes program structure with genetic operators while refining continuous parameters by gradient descent. It reports state-of-the-art IoU on DeepCAD, Fusion360, MCB, CADENA-Bench and BenchCAD, and shows other methods (CADFit, CADFather) can be plugged in as primitive detectors.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Not a neural decoder, but several mechanisms transfer: (1) verifier-in-the-loop search over programs — a GA/local-search loop around hexgen&#39;s best-of-N samples, using the frozen verifier as fitness, could repair near-valid programs; (2) seeding search with detector/model proposals as &#39;primitives&#39; (Table 8 shows search improves on a learned method&#39;s outputs by recombining them) suggests using hexgen samples as seeds for structural edit search; (3) conflict-key/maximal-independent-set hypothesis combination for alternative interpretations of the same B-rep region (e.g. rival block decompositions); (4) post-process simplification with acceptance only if quality is preserved; (5) look-alike dedup by output signatures to save verifier calls in best-of-N; (6) search outputs could serve as a repair/edit-distillation or synthetic-data source. Its geometric detection (RANSAC on meshes) is less relevant since we already have an exact B-rep.</dd>
-    <dt>Additional context</dt>
-    <dd>Purely non-learned CSG/CAD-program search; the target is solid reconstruction (IoU), not hex meshing, and the DSL (extrude/revolve/sweep + Booleans) differs from hexproj block/sweep/projection. The strong ablation finding is that detection-based seeding is what makes evolutionary search work (search without hypotheses drops to 0.888 IoU) and on simple parts the first-generation hypotheses + gradient descent already suffice — analogous to hexgen where good seeds from the model plus verifier-guided local edits may beat pure sampling. Gradient descent relies on a differentiable SDF; hexgen&#39;s verifier is non-differentiable, so only the discrete-search parts carry over directly. No code release is mentioned (settings reference config/v7_3.blk). Builds on InverseCSG, CADFit, CADFather; CADFather shares authors.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.45</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2611.37246</span>
   </div>
 </a>
 
@@ -362,6 +310,32 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.11039">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.028</span>
+    <span class="card-title">LoCo uses a potential function over partial solutions to find the few construction step...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper analyzes neural constructive scheduling via a potential function and finds that trained models preserve optimal reachability at most steps, with only a few steps needing correction. It proposes LoCo, a local correction framework with a training-level objective (PIPS) driven by potential-gap process supervision and a generation-level verifier+refiner (GGCR). LoCo consistently improves several state-of-the-art neural constructive backbones.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Directly analogous to repair/edit distillation for hexgen: identify the few decoding steps where a program prefix loses the ability to reach a valid mesh (a &#39;reachability potential&#39; estimated by verifier/rollouts), fine-tune on those steps with process supervision, and at inference use a prefix verifier + refiner to selectively resample only risky tokens instead of whole best-of-N rollouts.</dd>
+    <dt>Additional context</dt>
+    <dd>Their potential is computed with an exact/CP-SAT oracle on scheduling; for hexgen a cheap analogue would need to be a learned value/critic or Monte Carlo rollouts through the mesher. Domain is combinatorial optimization, not program synthesis.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.50</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.43</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.11039</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.03882">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.027</span>
@@ -414,6 +388,32 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.11545">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.013</span>
+    <span class="card-title">Asymmetric-information self-play: multiple crafters edit over multiple rounds while a s...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>SpyCraft is an asymmetric-information self-play framework for multi-round image retouching agents. A spy conditioned on one crafter&#39;s trajectory competes against it while crafters compete with peers and the spy, with a visual arbiter supplying relative rewards to a shared policy. It reports more faithful execution of fine-grained instructions and fewer insufficient edits than the baseline.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>The &#39;spy&#39; idea transfers to hexgen self-play: condition a second rollout on a failed rollout&#39;s program trace (and verifier diagnostics) to generate a competing/repaired program, rewarding it for beating the observed rollout under the frozen verifier — a way to break shared failure modes among best-of-N samples.</dd>
+    <dt>Additional context</dt>
+    <dd>Arbiter is a learned/MLLM judge with relative rankings; hexgen has a deterministic verifier, which makes the reward cleaner. Large-MLLM setting; transfer is conceptual.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.35</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.45</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.11545</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.06105">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.010</span>
@@ -436,32 +436,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.06105</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2611.37349">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.009</span>
-    <span class="card-title">A spatially addressable mesh VAE binds each vertex latent (24-d) to one of L coarse 3D...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>Kiln proposes a spatially addressable mesh VAE whose vertex latents are anchored to coarse 3D slots, jointly reconstructing geometry and connectivity (including quads via half-edge successors). It pairs this with asynchronous (token-wise time) flow matching that regenerates only selected anchors while keeping protected regions as clean fixed context, unifying complete-mesh generation, local shape editing, and local topology refinement in one model. It reports competitive surface fidelity, near-exact vertex-count control, and zero non-manifold edges on its benchmarks for both triangle and quad meshes.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Several transferable mechanisms: (1) the asynchronous/regional time-field recipe with clean protected context plus an intermediate boundary band is an analogue for repair/edit of a broken program prefix or sub-block while freezing the valid rest (verifier-guided local regeneration, cf. structural validity / repair distillation); (2) the ablation that inference-time masking alone gives poor seams vs. training with regional context informs how to train a repair model; (3) soft-label truncated-Gaussian CE with expected-bin readout is directly relevant to our closed coordinate vocabulary (avoids degenerate/zero-area elements from argmax snapping); (4) class-balanced edge loss and Sinkhorn half-edge successor face prediction are ideas for structured connectivity heads; (5) the Loop-subdivision proxy-surface trick to hide training-mesh tessellation cues is an analogue for closing synthetic-vs-real domain gaps in input representation.</dd>
-    <dt>Additional context</dt>
-    <dd>This is surface (triangle/quad) artist-mesh generation via latent flow matching, not volumetric hex meshing or program synthesis, and it is not autoregressive; transfer is by analogy/mechanism rather than drop-in. Model scale (532M VAE + 2.7B flow, 96 A800 GPUs) is far larger than our 27M model. Builds on Nexus, Diffusion Forcing and SpaceMesh-style connectivity. No code link given in the paper text. Zero non-manifold result is empirical.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.36</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.57</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2611.37349</span>
   </div>
 </a>
 
