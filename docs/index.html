@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-14</title>
+<title>hexgen digest — 2026-12-15</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-14 · 16 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-15 · 12 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -124,32 +124,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.17271</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.11712">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.058</span>
-    <span class="card-title">A vision-language model trained in two stages: supervised fine-tuning on 617K image-3D-...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper introduces GeoFunc, a unified general-purpose geometry language, and CAS-600K, a 617K image-3D-code corpus spanning 19.8K categories, plus the CAS-Bench benchmark. It trains Code-Any-Shape, a VLM that emits image-aligned 3D programs in a single forward pass via SFT followed by RL with hierarchical execution-grounded rewards. It claims to surpass frontier proprietary models and CAD-specific baselines in geometric accuracy while matching render-and-compare agents at under 1/200th of the cost.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>The gated hierarchical reward (0 if invalid, partial if execution fails, geometry-graded otherwise) is a direct template for RL fine-tuning hexgen against our frozen verifier tiers (compile -&gt; zero inverted elements -&gt; quality/fidelity). Their DSL canonicalization to shorten programs and the finding that accuracy collapses with program length both bear on hexproj DSL design; their analysis of success on unseen program structures (76.7% vs 91.0%) is a useful domain-gap diagnostic to replicate.</dd>
-    <dt>Additional context</dt>
-    <dd>Input is images, not B-rep graphs, and model is a large VLM vs our ~27M graph transformer, so only the training recipe (SFT then execution-gated RL) and DSL-design lessons transfer. Very low no-mesh rate suggests execution-gated RL strongly improves structural validity.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.72</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.67</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.11712</span>
   </div>
 </a>
 
@@ -180,54 +154,28 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2612.07252">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.042</span>
-    <span class="card-title">Treat negative log-likelihood as an energy E and estimate a local entropy S_loc (for au...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper explains why raw likelihood conflates sample quality with the local multiplicity of plausible states and proposes an entropy-corrected likelihood score interpretable as a pointwise free energy. It shows that this score selects higher-quality samples than raw likelihood across energy-based, autoregressive and diffusion models on images, text and proteins, and that valid samples lie on an approximately linear energy-entropy band.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Best-of-N reranking: hexgen candidates can be ordered by F = mean surprisal - lambda * mean next-token entropy (both free from the decoder&#39;s logits) before running the more expensive verifier, or used as a tie-breaker among verifier-passing programs. Raw log-prob ranking likely favors short/low-entropy templated programs (template-labeled real parts), a bias this corrects. The energy-entropy band fitted on inverse-factory data could also flag out-of-distribution real parts.</dd>
-    <dt>Additional context</dt>
-    <dd>Cheap to try: needs only per-step entropies already computed during sampling. Verifier pass rate is the real quality judge here, so the benefit is in ordering/early-stopping best-of-N and in diagnosing domain shift, not replacing the verifier. Evidence is on generic generation tasks, not structured program synthesis.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.30</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.43</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.07252</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.11247">
+   href="https://arxiv.org/abs/2612.22881">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.038</span>
-    <span class="card-title">Treat rows of an eigenbasis as a point cloud and use moment n-tuples (functions of row...</span>
+    <span class="card-title">Compile canonical stabilizer DAGs one-to-one into Structural Python, Affine Rust and Li...</span>
   </div>
   <dl class="fields">
     <dt>Contributions</dt>
-    <dd>The paper proves that moment n-tuples span exactly the subspace fixed by an eigenspace&#39;s symmetry group, so their rank certifies canonicalizability. Local moment n-tuples canonicalize all canonicalizable eigenspaces where MAP, FA-lap and OAP fail, and never return invalid bases. Used as a GNN positional encoding it matches existing accuracy while adding exact invariance and a certificate.</dd>
+    <dd>Introduces a semantically isomorphic benchmark that compiles the same stabilizer DAGs into three languages with differing resource discipline, paired with four-way formal verifiers. Finds a 3.9x verbosity tax driving truncation failures, that resource violations dominate OOD failures, that ~10 GRPO steps cut resource-violation rate by up to 18.3pp while Repair-SFT hits dead-zones, and a large representation-generation dissociation plus permutation shortcut gaps.</dd>
     <dt>Applicable to our work</dt>
-    <dd>B-rep face-adjacency graphs of mechanical parts are frequently highly symmetric (prisms, symmetric pockets), so Laplacian PEs in the hexgen graph-transformer encoder suffer exactly this degenerate-eigenspace ambiguity; certified canonicalization could give stable face positional encodings and also flag symmetric faces where pointer heads should treat faces as interchangeable.</dd>
+    <dd>Several transferable lessons for hexgen: (1) a mutually-exclusive failure taxonomy (syntax / structural-constraint violation / semantic) mirrors compile vs. runs-with-zero-inverted vs. quality failures in our verifier and is a cheap diagnostic to adopt; (2) short GRPO with verifier rewards reduced structural violations where repair-SFT stalled — evidence for verifier-in-the-loop RL over pure repair distillation; (3) permutation/re-indexing counterfactuals expose index shortcuts — directly applicable to our pointer heads over face IDs (randomize face ordering at train and test); (4) decode budget must scale with program verbosity.</dd>
     <dt>Additional context</dt>
-    <dd>Molecular benchmarks only; benefit on small (7-15 face) B-rep graphs is untested. Cheap to try as a drop-in PE swap.</dd>
+    <dd>Single-author, very small eval sets and short training; results are suggestive rather than conclusive. Domain (quantum circuit / Rust ownership) is far from meshing, but the face-index-permutation shortcut finding is a concrete, cheap ablation to run on hexgen. No code link found in text.</dd>
   </dl>
   <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.40</span></span>
     <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.46</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.0</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.43</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
   </div>
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.11247</span>
+    <span class="pid">2612.22881</span>
   </div>
 </a>
 
@@ -258,32 +206,6 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2612.07265">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.031</span>
-    <span class="card-title">Diagnose plausibility bias with a probe that holds correctness fixed while varying plau...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper shows that existing GUI grounding verifiers track plausibility rather than correctness and accept many plausible-but-incorrect predictions. It attributes this to supervision and removes it by training the same 2B verifier against plausible-yet-wrong negatives, improving held-out AUROC. It also introduces a correctness-gated correction layer that only overrides the base prediction under asymmetric confidence conditions.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>If hexgen adds a learned critic/value model to pre-rank or prune best-of-N programs (or program prefixes) before the frozen verifier, train it on hard negatives: near-miss programs that look like valid ones (e.g. single-token face-pointer swaps, off-by-one coordinates) but fail the verifier, rather than random corruptions. The asymmetric gated-override rule is also a template for when a critic should replace the model&#39;s top beam.</dd>
-    <dt>Additional context</dt>
-    <dd>Our final verifier is frozen and machine-checkable, so the plausibility-bias problem only applies to any learned surrogate (cheap pre-filter, value head for search). The hard-negative mining recipe is generic; the GUI domain itself is irrelevant. Inverse-factory mutations of valid programs are a natural source of plausible-yet-wrong negatives.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.35</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.54</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.07265</span>
-  </div>
-</a>
-
-<a class="card"
    href="https://arxiv.org/abs/2612.16789">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.029</span>
@@ -306,32 +228,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.16789</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.11039">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.028</span>
-    <span class="card-title">LoCo uses a potential function over partial solutions to find the few construction step...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper analyzes neural constructive scheduling via a potential function and finds that trained models preserve optimal reachability at most steps, with only a few steps needing correction. It proposes LoCo, a local correction framework with a training-level objective (PIPS) driven by potential-gap process supervision and a generation-level verifier+refiner (GGCR). LoCo consistently improves several state-of-the-art neural constructive backbones.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Directly analogous to repair/edit distillation for hexgen: identify the few decoding steps where a program prefix loses the ability to reach a valid mesh (a &#39;reachability potential&#39; estimated by verifier/rollouts), fine-tune on those steps with process supervision, and at inference use a prefix verifier + refiner to selectively resample only risky tokens instead of whole best-of-N rollouts.</dd>
-    <dt>Additional context</dt>
-    <dd>Their potential is computed with an exact/CP-SAT oracle on scheduling; for hexgen a cheap analogue would need to be a learned value/critic or Monte Carlo rollouts through the mesher. Domain is combinatorial optimization, not program synthesis.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.50</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.43</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.11039</span>
   </div>
 </a>
 
@@ -362,54 +258,28 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2612.07676">
+   href="https://arxiv.org/abs/2612.22564">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.020</span>
-    <span class="card-title">MinRSI: recursive self-improvement of Qwen2.5-Math-1.5B directly from the base model us...</span>
+    <span class="card-title">Benchmark of 158 image- or video-prefix-conditioned tasks where agents write headless B...</span>
   </div>
   <dl class="fields">
     <dt>Contributions</dt>
-    <dd>The paper shows that a minimalist outcome-only RL self-improvement loop (MinRSI) using binary answer verification, LoRA and Dr. GRPO matches a scaffolded supervised self-training pipeline&#39;s terminal accuracy at roughly a tenth of the compute and surpasses it after 15 generations. It characterizes stability limits such as entropy contraction and reports that programmatic reasoning behaviours emerge transiently.</dd>
+    <dd>Introduces 4DCodeArena, an expert-verified benchmark of 158 executable 4D world-modeling tasks across seven domains and six task families. Proposes a sealed hybrid verification protocol of graded atomic checks that decouples spatial construction from temporal transition. Evaluates frontier model-harness systems, finding a wide capability gap, a 3D spatial-layout cliff in weaker agents and contact-rich physical causality as the hardest dimension.</dd>
     <dt>Applicable to our work</dt>
-    <dd>Evidence that an outcome-only loop with a binary verifier reward (our frozen verifier = pass/fail) plus GRPO can keep improving a policy without a learned reward model; suggests fine-tuning hexgen after imitation with GRPO on verifier pass/fail over best-of-N groups, using uniform sampling over B-rep families and monitoring entropy contraction as an early-instability signal.</dd>
+    <dd>Tangential but useful: (1) the decomposition of verification into many graded atomic checks (with conditional gating) rather than a single pass/fail is a template for turning our frozen hexgen verifier into a dense, graded reward/value signal for best-of-N ranking or RL; (2) the &#39;runs but structurally collapsed&#39; failure mode echoes our compile-vs-valid-mesh gap and argues for separately scoring structural validity vs fidelity; (3) agents rendering diagnostic views to self-inspect suggests a render/execute-and-repair loop for program repair data.</dd>
     <dt>Additional context</dt>
-    <dd>Setting is a 1.5B LLM with strong priors enabling zero-SFT RL; hexgen is a 27M model that will need its imitation warm start, and verifier pass-rates near zero on hard real parts would give sparse group rewards. Treat as supporting evidence for verifier-in-the-loop RL rather than a directly portable recipe.</dd>
+    <dd>This is an LLM coding-agent benchmark in Blender, not a trained generator; no B-rep or meshing content. Value to hexgen is in verifier design methodology only. Dataset released on HuggingFace; no code link to verifier stated in the excerpt.</dd>
   </dl>
   <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.45</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.45</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.36</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.66</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
   </div>
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.07676</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.11545">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.013</span>
-    <span class="card-title">Asymmetric-information self-play: multiple crafters edit over multiple rounds while a s...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>SpyCraft is an asymmetric-information self-play framework for multi-round image retouching agents. A spy conditioned on one crafter&#39;s trajectory competes against it while crafters compete with peers and the spy, with a visual arbiter supplying relative rewards to a shared policy. It reports more faithful execution of fine-grained instructions and fewer insufficient edits than the baseline.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>The &#39;spy&#39; idea transfers to hexgen self-play: condition a second rollout on a failed rollout&#39;s program trace (and verifier diagnostics) to generate a competing/repaired program, rewarding it for beating the observed rollout under the frozen verifier — a way to break shared failure modes among best-of-N samples.</dd>
-    <dt>Additional context</dt>
-    <dd>Arbiter is a learned/MLLM judge with relative rankings; hexgen has a deterministic verifier, which makes the reward cleaner. Large-MLLM setting; transfer is conceptual.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.35</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.48</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.45</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.11545</span>
+    <span class="pid">2612.22564</span>
   </div>
 </a>
 
@@ -488,6 +358,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.17203</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.22428">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.008</span>
+    <span class="card-title">A discriminative multimodal decision model scores all 121 valid 4-step action chunks in...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>Proposes DiscVLN, which casts short-horizon navigation as discriminative scoring over a finite action-chunk library, yielding the joint distribution over complete chunks in one pass. Introduces hierarchical prefix supervision and prefix-compatible caching for instant branch switching when blocked, and CPPO for online optimization of ordered candidate portfolios. Reports 55.8% and 52.6% SR on R2R-CE and RxR-CE unseen.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Mechanism-level analogies: (1) summing probability over candidate continuations that share a prefix is a cheap consensus signal for choosing the next hexgen command/pointer under best-of-N or beam search; (2) a prefix-compatible cache of backup branches maps to keeping alternative program-prefix branches so that when the verifier/partial executor rejects a step we switch without re-decoding; (3) the SFT -&gt; DAgger -&gt; RL recipe matches our repair-distillation direction.</dd>
+    <dt>Additional context</dt>
+    <dd>Navigation domain; small measured benefit from multi-trajectory caching. The approach depends on enumerating a small finite chunk space, which our program space is not, though local command+face-pointer steps could be enumerated. No code link observed.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.36</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.45</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.22428</span>
   </div>
 </a>
 
