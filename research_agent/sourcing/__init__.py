@@ -97,7 +97,11 @@ def stage1_source(
         db.upsert_paper(paper)
         new_papers[i] = paper
 
-    db.set_last_harvest(max_published or utcnow())
+    # Only advance the cursor when we actually saw papers. Falling back to
+    # ``utcnow()`` on an empty/failed harvest (e.g. arXiv 429) would silently
+    # skip every paper published before now on the next run.
+    if max_published is not None:
+        db.set_last_harvest(max_published)
     db.log(
         "stage1_source",
         {
