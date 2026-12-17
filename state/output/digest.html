@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-16</title>
+<title>hexgen digest — 2026-12-17</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-16 · 10 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-17 · 12 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -124,6 +124,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.17271</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.26721">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.058</span>
+    <span class="card-title">A test-gated cascade (RtR): localize suspicious lines via the masked diffusion LM&#39;s own...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper introduces Remask to Repair (RtR), a test-gated edit-first repair policy that tries localized in-place edits before whole-function rewrites, with an exact decomposition (Proposition 1) of when this beats rewriting. It localizes bugs using the diffusion model&#39;s own masked reconstruction and learns a length-free filler from self-generated bugs, requiring no human repairs. On HumanEvalFix it repairs 69.7% of bugs at 9.9 sequential forwards versus 58.5% at 22.2 for test-gated rewriting, and the policy also speeds up autoregressive models (Qwen2.5-Coder) at equal or better repair rates.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Directly maps to care-area 1/6: when a best-of-N hexgen program fails the frozen verifier, localize the most suspicious program commands (e.g. by per-token/per-command reconstruction likelihood or verifier diagnostics), re-generate only those commands with the prefix/suffix fixed, and re-verify before falling back to a full resample. The self-play recipe — corrupt known-valid programs (inverse-factory outputs) and keep corruptions the verifier rejects to train an edit/repair head — is a cheap source of repair-distillation data. Proposition 1&#39;s decomposition gives a principled test of when edit-first beats resampling under our verifier.</dd>
+    <dt>Additional context</dt>
+    <dd>Code domain with visible unit tests as gate; our frozen verifier plays the same role but is stricter (hidden=visible), so the &#39;passes visible but wrong&#39; failure mode mostly disappears. The native-edit advantage is specific to masked diffusion decoders; our decoder is autoregressive, so edits would require an infilling/FIM-style objective or an edit head. Related: Choi et al. 2026 &#39;Anchoring self-play for code repair&#39;.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.55</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.72</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.74</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.26721</span>
   </div>
 </a>
 
@@ -332,6 +358,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.17203</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.26389">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.008</span>
+    <span class="card-title">A topology-aware graph network predicts a coarse surface-instance partition over mesh t...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>BrepRevise formulates surface instance refinement on native meshes as sequential decision-making, letting a multimodal agent iteratively correct instance assignments via point prompting and a segmentation tool. It introduces a 3D execution feedback mechanism comparing complete current and candidate partitions, with region-constrained updates, candidate selection and adaptive termination. It also builds a dataset of 8,652 multi-round tool-interaction trajectories and trains the agent with SFT followed by GRPO on 3D execution rewards, outperforming prior methods in segmentation accuracy and B-rep reconstruction quality.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Two transferable mechanisms: (1) evaluate a candidate local edit by executing the full result and comparing complete before/after states (our verifier on the whole program) with region-constrained updates that freeze already-valid parts — a template for verifier-gated iterative repair of hexgen programs; (2) the SFT-on-teacher-trajectories then GRPO-with-execution-reward recipe mirrors a verifier-in-the-loop flywheel (care-area 6). Its ABC 10-100-face subset and topology-aware triangle graph network are also a reference for B-rep-adjacent data and encoders (care-area 3).</dd>
+    <dt>Additional context</dt>
+    <dd>Operates on mesh segmentation for reverse engineering, not program generation; the agent is an 8B VLM, far larger than our 27M decoder, so only the loop design transfers. No code link found in the text. Reward/termination policy is partly frozen-SFT, so gains from RL are modest (~2 points).</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.30</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.36</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.52</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">7.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.26389</span>
   </div>
 </a>
 
