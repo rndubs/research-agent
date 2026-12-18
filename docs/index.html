@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-17</title>
+<title>hexgen digest — 2026-12-18</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,9 +98,35 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-17 · 12 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-18 · 15 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
+<a class="card"
+   href="https://arxiv.org/abs/2612.28864">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.071</span>
+    <span class="card-title">Identify the offline target as the accuracy-optimal reference projection (zero-temperat...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper characterizes offline RLVR&#39;s target as the minimum-KL reference-supported policy with unit verifier accuracy and proposes APEX to fit it from logged verifier-labeled rollouts. It provides consistency and finite-sample accuracy-gap bounds explaining the bias-variance trade-off of weighted and rejection-sampling SFT. Experiments on GSM8K, BigMath and Search-R1 show gains, largest in groups with mixed correct/incorrect samples.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Directly applicable to our best-of-N flywheel: we already log N candidates per B-rep with binary frozen-verifier labels and currently do rejection-sampled SFT. APEX would let us also learn from the failing candidates (push mass away from invalid programs) with a principled objective, and its theory says to prioritize parts with mixed pass/fail groups and choose N so Nq(1-q) is large.</dd>
+    <dt>Additional context</dt>
+    <dd>Experiments are on LLM math/search; our 27M model and DSL programs should be fine since the objective is model-agnostic. Parts where all N fail (common on real-CAD domain gap) give no signal — needs a separate repair or exploration mechanism. Compare against PMPO-style positive/negative likelihood baselines too.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.55</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.84</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.46</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.28864</span>
+  </div>
+</a>
+
 <a class="card"
    href="https://arxiv.org/abs/2612.17271">
   <div class="card-head">
@@ -150,6 +176,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.26721</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.29096">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.045</span>
+    <span class="card-title">Group a suite&#39;s tests by the pass/fail column they produce over twenty programs sampled...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper defines the effective constraint count of a verifier suite as the number of distinct pass/fail signatures over sampled programs, and shows it is far smaller than the test count in practice. In a controlled RLVR experiment over 9,535 tasks, choosing reward tests from distinct clusters improves single-attempt reliability (pass@1) over redundant tests at equal test count.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Our frozen verifier is a conjunction of checks (compile, zero inverted elements, scaled-Jacobian, aspect ratio, surface-match, feature-edge capture, element budget). Computing pass/fail signatures of each check over best-of-N samples would reveal which checks are redundant vs. truly discriminating, and suggests building rejection-sampling/reward signals from a diverse set of check-clusters (or graded per-check rewards) rather than a single binary pass — useful when tuning the verifier-in-the-loop flywheel.</dd>
+    <dt>Additional context</dt>
+    <dd>Cheap diagnostic, no training required to compute the constraint count. The RL gain is modest (~1.5 pass@1 points) and generated-suite specific; transfer to a geometric verifier is by analogy. Pairs naturally with APEX-style offline use of verifier labels.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.30</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.46</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.29096</span>
   </div>
 </a>
 
@@ -254,6 +306,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.17181</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.29253">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.023</span>
+    <span class="card-title">CodeVerifier is a generative verifier that judges code states (complete programs, inter...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper introduces CodeVerifier, a 2B–9B generative verifier for evolving code states that outputs a verdict plus repair-relevant line regions. It grounds verdicts in execution outcomes and regions in observed successful repairs, and trains with field-wise routed policy-gradient feedback instead of a merged scalar reward. It shows the verifier can substitute for extra test execution and improve candidate selection and RLVR task success.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>A learned critic over partial hexgen programs (prefixes) that predicts whether the frozen verifier will eventually pass, trained from our own execution outcomes, could drive value-guided beam/best-of-N search and early pruning. The &#39;repair-region&#39; head is analogous to localizing which DSL commands/face pointers must change, which could supervise a repair/edit model (DAgger-style). Field-wise separate rewards (verdict vs localization) is a transferable training trick.</dd>
+    <dt>Additional context</dt>
+    <dd>Domain is LLM code generation at 2B–9B scale; our model is 27M and our verifier is cheap and deterministic, so the latency argument is weaker for us — the main value is judging *incomplete* programs that cannot yet be executed. Repair-grounded region labels require pairs of failed→fixed programs, which our inverse factory could synthesize by corrupting valid programs.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.50</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.60</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.46</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.29253</span>
   </div>
 </a>
 
