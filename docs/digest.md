@@ -1,4 +1,4 @@
-# hexgen digest — 2026-12-18
+# hexgen digest — 2026-12-19
 
 **15** new backlog item(s) in the last 7 day(s).
 
