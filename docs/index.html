@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-19</title>
+<title>hexgen digest — 2026-12-20</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-19 · 15 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-20 · 9 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -124,32 +124,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.28864</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.17271">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.063</span>
-    <span class="card-title">Measure multi-turn reliability as a turn-indexed life test; then repair failed trajecto...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper frames multi-turn agent reliability as life testing with turn-indexed survival metrics. It proposes intervened partial replay, in which a separate agent generates a localized instruction intervention near the failure onset, chosen by best-of-N sampling, and the trajectory is replayed from that point. Reported success rates on long-horizon agent tasks improve without any change to the underlying model.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>The prefix-replay pattern transfers directly to repair/edit distillation for hexgen: the frozen verifier localizes the first failing command in a broken rollout, so we can keep the valid prefix and resample only the suffix best-of-N, rather than resampling whole programs. This is a cheap way both to raise best-of-N yield at inference and to mine (broken prefix -&gt; fixed suffix) pairs as DAgger-style repair training data.</dd>
-    <dt>Additional context</dt>
-    <dd>Workshop paper on LLM agent reliability; no geometry or program-synthesis evaluation, so only the mechanism transfers. In hexgen the &#39;intervenor agent&#39; is unnecessary because the mesher/verifier already pinpoints the failing step, which makes the idea cheaper for us than for the authors. The survival-curve framing could also be borrowed as a diagnostic: validity as a function of program length.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.72</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.43</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.17271</span>
   </div>
 </a>
 
@@ -258,58 +232,6 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2612.16789">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.029</span>
-    <span class="card-title">FragMCTS couples Pareto-aware Monte Carlo Tree Search over a fragment-based chemical-sp...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper proposes FragMCTS, which couples Pareto-aware MCTS with LLM-based fragment-conditioned molecular sampling. Using the LLM as an open-ended sampler lets newly generated molecules contribute fragments that expand the library during search, while multi-objective feedback steers the tree toward promising subspaces. On dual-target and multi-property benchmarks it reports state-of-the-art multi-objective solution quality and interpretable fragment-level guidance.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>The architecture maps onto verifier-guided MCTS over hexgen program prefixes: treat a partial program (a &#39;fragment&#39; such as a block or sweep command sequence) as a tree node, use the decoder as the prefix-conditioned sampler for expansion, and back up the frozen verifier&#39;s signals through the tree. Our verifier is natively multi-objective (compiles, zero inverted elements, scaled-Jacobian, aspect ratio, boundary fidelity, feature-edge capture, element budget), so the Pareto-aware backpropagation is a better fit than scalarizing those checks into one reward, and it is the part most worth borrowing. The library-expansion loop is also a mild analogue of growing a reusable set of hex-meshing subprogram templates mined from verified rollouts.</dd>
-    <dt>Additional context</dt>
-    <dd>Domain is molecules, so nothing geometric transfers, and the LLM-sampler component is irrelevant to our 27M decoder; the value is the Pareto-MCTS-over-an-external-evaluator scaffolding. The authors&#39; own stated limitation (guidance comes from external heuristics rather than the model) applies to us too and is an argument for eventually distilling the search&#39;s results back into the decoder rather than paying search cost at inference. MCTS over prefixes requires many verifier calls per part; with a deterministic mesher in the loop, cost per node needs measuring before committing. Code is released.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.50</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.54</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.65</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.16789</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.17181">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.027</span>
-    <span class="card-title">A survey: a unified formulation and taxonomy of 3D coding across eight representation f...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper surveys 3D coding, in which spatial and dynamic content is represented as executable programs a host runtime turns into geometry and behavior. It places the field under one formulation and taxonomy covering eight representation families and relates the main learning strategies to coding agents and Code World Models. It catalogs 50 datasets and 71 benchmarks, identifies four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, geometric normalization), and proposes a counterfactual protocol testing whether generated programs keep their design intent after edits.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Two concrete uses. (1) It is the best available literature index for hexgen&#39;s neighborhood: B-rep encoders (UV-Net, BRepNet, ComplexGen, SolidGen, BrepGen), CAD program datasets (DeepCAD, Fusion 360 Gallery, MFCAD, CADFS), execution-guided RL and solver-in-the-loop optimization, each with citations we can mine. (2) The &#39;execution survivorship&#39; confounder is an immediate, cheap fix to our own evaluation: quality metrics averaged only over programs that executed make models with different validity rates incomparable, so we should report scaled-Jacobian and fidelity metrics over all parts with a fixed failure score. The counterfactual editability protocol suggests a robustness test for hexgen: perturb a part&#39;s parameters and check whether the generated program still meshes it.</dd>
-    <dt>Additional context</dt>
-    <dd>Value here is as a reading map and an evaluation-protocol correction, not a borrowable mechanism, so it should not be ranked as an implementable technique. Nothing in it addresses hex meshing, and its B-rep coverage is about learning over face-edge graphs for CAD generation rather than meshing programs. Most useful sections for us: 2.2 (solid construction and feature programs), 3.3 (shape-to-code generation), 4.3 (RL and post-training), 7 (evaluation and verification). No code link, as expected for a survey.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.30</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.36</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.51</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.17181</span>
-  </div>
-</a>
-
-<a class="card"
    href="https://arxiv.org/abs/2612.29253">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.023</span>
@@ -358,84 +280,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.22564</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.17213">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.012</span>
-    <span class="card-title">A novel MDP whose state is the entire search frontier (an arbitrary-sized set of states...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper formulates an MDP over the search frontier so that training captures the behavior of a queue-based planner, and learns a policy over frontier states rather than a value function. It proves the optimal policy of this MDP expands states in the order induced by the optimal distance heuristic, and extracts a ranking function usable in a standard GBFS schema. On temporally expressive planning domains it learns better guidance in less time when no symbolic heuristic is available.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Directly relevant to value/critic-guided search over hexgen program prefixes. Rather than training a calibrated per-prefix success predictor, train a ranking policy over a frontier of partial programs so best-first search expands the most promising prefix; because GBFS only needs the induced order, ranking is easier to learn than absolute success probability. The &#39;learn from the whole queue, not one rollout&#39; idea also suggests training the critic on batches of sibling prefixes drawn from the same part.</dd>
-    <dt>Additional context</dt>
-    <dd>Classical/temporal planning with symbolic domains, not neural program generation, so none of the architecture transfers; the contribution we would borrow is the ranking-over-frontier training signal. Adopting it presupposes a search harness over hexgen program prefixes, which does not exist yet, so this is a prerequisite-heavy item. Same-distribution caveat matters for us given the synthetic-to-real domain gap. No code link in the text.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.40</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.42</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.43</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.17213</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.17231">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.011</span>
-    <span class="card-title">A Qwen3-4B planner emits a typed intermediate representation (explicit data references,...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper proposes a tool-calling architecture in which a small planner writes typed IR plans that a lightweight probabilistic verifier screens, escalating to a large editor/judge only on flagged plans or steps. A 4B planner matches a GPT-4o plus o3-mini reviewer system on BFCL Non-Live while making far fewer reviewer calls and causing far less harm. It also shows typed IR plans are broken less often by the reviewer than graph plans, and releases a 19K-plan dataset for planner fine-tuning.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Two transferable pieces. (1) Cheap-verifier triage: train a small decision-only validity classifier to pre-screen best-of-N hexgen candidates, or partial programs, and only invoke the expensive mesher/verifier or a repair pass on flagged ones, which cuts verification cost in the self-play loop. (2) The typed-IR finding argues for keeping the hex DSL strongly typed with explicit references (face pointers, return types) so that automated repair edits break fewer correct programs.</dd>
-    <dt>Additional context</dt>
-    <dd>This is a student final report (LMA Final Report) rather than a peer-reviewed paper, and the evidence is entirely on LLM tool-calling benchmarks, so treat the numbers as indicative only. The help:harm metric is a useful framing for evaluating a hexgen repair model: measure how often repair fixes an invalid program versus how often it breaks a valid one. No code link found in the text.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.35</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.36</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.45</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.17231</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.17203">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.010</span>
-    <span class="card-title">Iterative Value-Guided Tilting (IVT): alternate between learning a conditional soft-val...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper introduces IVT, an algorithm for adapting discrete diffusion models to black-box rewards using only reward evaluations. It alternates soft-value estimation from on-policy samples with a reward-tilting model update implemented as teacher-to-student distillation, and proves convergence along the tilt path for masked diffusion. Experiments on regulatory DNA design, protein inverse folding and sentiment-controlled text show competitive results, and a 2D example shows repeated rounds beat a single optimization round.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>The iterative value-then-policy loop is a principled upgrade path for our verifier-in-the-loop flywheel: score on-policy hexgen samples with the frozen verifier as a black-box reward, fit a conditional soft value over partial programs, then distill the reward-tilted policy back into the decoder, repeating over rounds. The paper&#39;s evidence that several small tilting rounds beat one big optimization round is a concrete argument for running rejection-sampled SFT as repeated short rounds rather than one large pass. The soft-value model itself doubles as the prefix critic for best-of-N or beam reranking.</dd>
-    <dt>Additional context</dt>
-    <dd>The algorithm is tied to (masked) discrete diffusion, where every position can be re-denoised, so the exact tilting step does not carry over to a left-to-right decoder; what transfers is the iterative black-box-reward recipe and the soft-value regression targets. Our verifier reward is close to binary (compiles/valid plus quality bounds), which weakens the fine-grained value signal the method exploits, so a shaped reward from the Jacobian/aspect-ratio margins would be needed. Code is released.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.40</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.30</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.65</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">8.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.17203</span>
   </div>
 </a>
 
