@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-20</title>
+<title>hexgen digest — 2026-12-21</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-20 · 9 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-21 · 12 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -206,6 +206,32 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.30813">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.035</span>
+    <span class="card-title">IterUI formulates refinement as local visual code editing: detect discrepancies between...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper reformulates UI-to-code refinement as DOM-grounded local code editing, where each action pairs an explicit component target with an executable patch evaluated after full-page rendering. It introduces IterUI, a closed loop of discrepancy detection, DOM grounding, context-aware component editing and verification-gated acceptance, usable with existing VLMs without training. It also trains IterUI-Coder-8B with Group-Scored Relative Policy Optimization, which scores groups of rendered candidates jointly to provide comparative rewards with fewer evaluator calls.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Directly bears on care-area 1 (structural validity / repair): when a hexgen program fails the frozen verifier, localize the failure to the responsible command(s) (e.g., the block/sweep producing inverted elements or the face with surface-match error) and train/edit only that local span, accepting the patch only if the verifier passes — a local-edit repair action rather than full re-sampling. The finding that tying localization to an explicit code scope is what makes repair actionable, and that local patches reduce off-target damage, motivates a span-level repair head. GSRPO-style group-relative scoring of best-of-N candidates under the verifier is a cheap RL signal.</dd>
+    <dt>Additional context</dt>
+    <dd>Domain is VLM HTML generation with a learned VLM judge (soft reward), whereas hexgen&#39;s verifier is hard and deterministic — which actually makes verification-gated local patching easier. Requires a mapping from verifier failures to program spans; hexgen&#39;s mesher would need to report which command produced which elements. Related to DAgger-style repair distillation already in the backlog.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.50</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.52</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.30813</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.24648">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.031</span>
@@ -232,6 +258,32 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.31059">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.026</span>
+    <span class="card-title">ExecWorld initializes a hierarchical world (3D assets with geometry and physical proper...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>ExecWorld is an agentic framework that turns embodied manipulation videos into simulation-ready worlds with assets, robot configurations, tasks and policies through an iterative execute-feedback-refine loop. Its main technical contribution is a structured, quantified execution-feedback mechanism spanning visual consistency, physical validity and task constraints that grounds each revision in measurable evidence rather than a binary success signal. On Video2World it reports state-of-the-art results among automated agentic methods.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>The idea of decomposing a verifier&#39;s verdict into structured, quantified, multi-level diagnostics (rather than pass/fail) maps directly onto hexgen&#39;s frozen verifier: emitting per-check signals (compile error location, inverted-element regions, Jacobian/aspect violations, surface-match residuals per face) could drive targeted repair of a failed program prefix or serve as dense signals for repair/edit distillation. &#39;Probing tasks&#39; analogue: extra mesher probes to localize which block/sweep command causes a failure.</dd>
+    <dt>Additional context</dt>
+    <dd>An LLM-agent paper in robotics real-to-sim; no learned decoder or constrained generation. Value for hexgen is the feedback-design pattern only. Costly multi-iteration agent loops ($16-20/instance) are not directly transferable to a 27M-parameter best-of-N decoder, but the diagnostic taxonomy is cheap to borrow.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.30</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.72</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.31059</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.29253">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.023</span>
@@ -254,6 +306,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.29253</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.30546">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.022</span>
+    <span class="card-title">InScribe is a two-stage on-policy RL recipe. Stage I (harness evolution): the policy wr...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>InScribe treats harnesses and teacher hints as training-time scaffolds that are removed at evaluation, via a two-stage on-policy RL recipe: harness self-writing followed by training on residual unsolved tasks with verifier-informed teacher diagnoses in context. The authors report that the gains persist in the weights under fixed, unseen harnesses and transfer to other agent benchmarks, and that harness evolution beats longer stock-harness training.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Hexgen trains/screens with a frozen verifier and best-of-N; on hard real-CAD parts all N candidates may fail, yielding no signal. InScribe&#39;s residual curriculum (collect all-fail parts, add a verifier-informed hint as conditioning context, train on paired hinted/unhinted rollouts so the gain internalizes) suggests: for real parts where every sample fails, condition the decoder on a structured verifier diagnosis or a partial template-derived program prefix as a temporary scaffold, then drop it. This targets both structural validity (care-area 1) and the synthetic-to-real domain gap (care-area 2) via verifier-in-the-loop training.</dd>
+    <dt>Additional context</dt>
+    <dd>Built for LLM coding agents (9B), not small graph-transformer decoders; the &#39;harness&#39; notion has no direct analogue for hexgen, but Stage II (verifier-informed hints as context on all-fail tasks) transfers. Note that the teacher sees the private verifier — hexgen&#39;s verifier is deterministic, so a rule-based &#39;teacher&#39; producing diagnoses is feasible without an LLM. Connects to hint-guided RL and DAgger-style repair.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.50</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.54</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.49</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.30546</span>
   </div>
 </a>
 
