@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-21</title>
+<title>hexgen digest — 2026-12-22</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,9 +98,61 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-21 · 12 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-22 · 12 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
+<a class="card"
+   href="https://arxiv.org/abs/2612.34796">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.095</span>
+    <span class="card-title">A Transformer encoder-decoder writes the tree as a sequence of input-index tokens and n...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper proposes ARTS, which generates tree topology directly as a linear-length sequence of input indices and parentheses, so that input selection and hierarchy are expressed in one output. Ablations show that grounding index tokens to inputs is critical and that resampling equivalent serializations improves exact reconstruction. ARTS roughly doubles the exact accuracy of two pairwise baselines on simulated BESIII events and transfers to cell-lineage reconstruction after swapping the input encoder.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Closely matches hexgen&#39;s setup: a small encoder-decoder emitting pointers into a small input set (up to about 16 items) plus structural tokens. Two cheap transfers: (1) resample semantically equivalent program orderings (commuting block/sweep/projection commands, permuted argument orders) as training targets instead of one canonical order, which gave +6.4 points at matched training budget with the gain growing with size; (2) range and uniqueness masks on pointer tokens at decode time. The serialization-multiplicity-corrected confidence score could also rank best-of-N candidates before running the mesher, and index-identity embeddings are worth checking for faces that are congruent and so look identical to the pointer head.</dd>
+    <dt>Additional context</dt>
+    <dd>The large positional-embedding ablation is partly specific to fixed index tokens; a pointer head that scores encoder states already grounds its choices, so expect less there. The resampling result is the most transferable, but it assumes a known equivalence group, and for hexgen one must verify which command reorderings leave the executed mesh unchanged. Fixed position identities also introduce order dependence, which costs about 2 points under random input order. Trees have simpler syntax than a DSL with coordinates, and there is no execution feedback. Parenthesis balance is not listed among the decoding constraints. No code link found in the text.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.45</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.90</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.58</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.5</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.34796</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.35089">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.079</span>
+    <span class="card-title">A single pipeline (CadQuery execution, Gmsh tetrahedral meshing, CalculiX static FEA) s...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper introduces PhysCAD-Bench, a simulation-screened text-to-CadQuery benchmark with stage-wise pipeline reachability, geometry consistency and a Strict Static Pass criterion. It uses the same pipeline offline to build preference pairs, so that a supervised CAD program generator can be improved with DPO without simulator calls during gradient updates. The resulting model raises Strict Static Pass from 60.0% to 78.5% and the joint static-and-geometric pass rate from 35.0% to 50.8% on 1,200 test prompts.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>The offline loop maps almost one-to-one onto hexgen: best-of-N candidates are already screened by a frozen verifier, so pass/fail siblings for the same B-rep can become DPO pairs, using the failures that rejection-sampled SFT throws away. Also transferable: requiring an executable SFT prior before DPO (DPO from the base model did almost nothing), near-duplicate pair filtering, capping pairs per part, gating chosen samples on fidelity as well as the target criterion to limit reward gaming, selecting checkpoints by joint verifier pass rate rather than validation loss, and logging the stage at which each program fails.</dd>
+    <dt>Additional context</dt>
+    <dd>Most of the gain is in post-solve static reliability; executability was already 93.7% after SFT and moved about 2 points, and pairs required both programs to solve, so this is not direct evidence that DPO fixes programs that fail to compile or mesh. Hexgen would need pairs that include invalid programs, which is untested here. Median volume ratio among SSP passes rose from 1.28 to 1.73, a sign of gaming by thickening. Meshing is tetrahedral. The ablation does not cleanly separate the physics signal from geometric filtering (Chosen-CD ranking did as well as SSP+CD). The model is an 8B pretrained LLM, not a 27M decoder. No code link found in the text.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.60</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.90</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.58</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.35089</span>
+  </div>
+</a>
+
 <a class="card"
    href="https://arxiv.org/abs/2612.28864">
   <div class="card-head">
@@ -176,32 +228,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.29096</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.22881">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.038</span>
-    <span class="card-title">Compile canonical stabilizer DAGs one-to-one into Structural Python, Affine Rust and Li...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>Introduces a semantically isomorphic benchmark that compiles the same stabilizer DAGs into three languages with differing resource discipline, paired with four-way formal verifiers. Finds a 3.9x verbosity tax driving truncation failures, that resource violations dominate OOD failures, that ~10 GRPO steps cut resource-violation rate by up to 18.3pp while Repair-SFT hits dead-zones, and a large representation-generation dissociation plus permutation shortcut gaps.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Several transferable lessons for hexgen: (1) a mutually-exclusive failure taxonomy (syntax / structural-constraint violation / semantic) mirrors compile vs. runs-with-zero-inverted vs. quality failures in our verifier and is a cheap diagnostic to adopt; (2) short GRPO with verifier rewards reduced structural violations where repair-SFT stalled — evidence for verifier-in-the-loop RL over pure repair distillation; (3) permutation/re-indexing counterfactuals expose index shortcuts — directly applicable to our pointer heads over face IDs (randomize face ordering at train and test); (4) decode budget must scale with program verbosity.</dd>
-    <dt>Additional context</dt>
-    <dd>Single-author, very small eval sets and short training; results are suggestive rather than conclusive. Domain (quantum circuit / Rust ownership) is far from meshing, but the face-index-permutation shortcut finding is a concrete, cheap ablation to run on hexgen. No code link found in text.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.40</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.43</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.22881</span>
   </div>
 </a>
 
@@ -336,28 +362,28 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2612.22564">
+   href="https://arxiv.org/abs/2612.35406">
   <div class="card-head">
-    <span class="badge" title="composite RICE score">0.020</span>
-    <span class="card-title">Benchmark of 158 image- or video-prefix-conditioned tasks where agents write headless B...</span>
+    <span class="badge" title="composite RICE score">0.012</span>
+    <span class="card-title">Jupiter trains a self-teacher conditioned on a reference solution with GRPO, using a re...</span>
   </div>
   <dl class="fields">
     <dt>Contributions</dt>
-    <dd>Introduces 4DCodeArena, an expert-verified benchmark of 158 executable 4D world-modeling tasks across seven domains and six task families. Proposes a sealed hybrid verification protocol of graded atomic checks that decouples spatial construction from temporal transition. Evaluates frontier model-harness systems, finding a wide capability gap, a 3D spatial-layout cliff in weaker agents and contact-rich physical causality as the hardest dimension.</dd>
+    <dd>The paper argues that privileged-information self-distillation fails because the teacher reasons differently from the student, and that token-level similarity rewards are hacked rather than closing this gap. It proposes Jupiter, which trains the teacher with the frozen base model as a semantic judge of its traces. Students taught this way outperform GRPO on hard math and Codeforces problems, and plain SFT on the teacher&#39;s traces is a strong default, with SFT followed by on-policy distillation helping generalization.</dd>
     <dt>Applicable to our work</dt>
-    <dd>Tangential but useful: (1) the decomposition of verification into many graded atomic checks (with conditional gating) rather than a single pass/fail is a template for turning our frozen hexgen verifier into a dense, graded reward/value signal for best-of-N ranking or RL; (2) the &#39;runs but structurally collapsed&#39; failure mode echoes our compile-vs-valid-mesh gap and argues for separately scoring structural validity vs fidelity; (3) agents rendering diagnostic views to self-inspect suggests a render/execute-and-repair loop for program repair data.</dd>
+    <dd>Relevant to real CAD parts where best-of-N yields zero verifier passes, so rejection-sampled SFT learns nothing. A hexgen copy conditioned on privileged information (the construction-template program, or a known valid program) could generate valid programs, which are then filtered for closeness to what the unconditioned model would write before SFT. The second transferable idea is SFT-&gt;OPD: after SFT on off-distribution template programs, briefly distil the SFT model back into the original on the student&#39;s own rollouts to limit forgetting and distribution shift.</dd>
     <dt>Additional context</dt>
-    <dd>This is an LLM coding-agent benchmark in Blender, not a trained generator; no B-rep or meshing content. Value to hexgen is in verifier design methodology only. Dataset released on HuggingFace; no code link to verifier stated in the excerpt.</dd>
+    <dd>The central mechanism, a natural-language judge of thinking patterns, has no direct analogue in a DSL decoder without chain of thought; only the token-level likelihood gap or a style proxy would carry over, and the paper finds token-level terms alone inadequate in its setting. It also relies on reference solutions and on GRPO of a 4B LLM, with 8 H100s per experiment. Out-of-distribution sets are small (90 math problems), so differences of a point or two are weak evidence. No code link found in the text.</dd>
   </dl>
   <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.36</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.35</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.42</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.57</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">7.0</span></span>
   </div>
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.22564</span>
+    <span class="pid">2612.35406</span>
   </div>
 </a>
 
@@ -384,32 +410,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.26389</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.22428">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.008</span>
-    <span class="card-title">A discriminative multimodal decision model scores all 121 valid 4-step action chunks in...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>Proposes DiscVLN, which casts short-horizon navigation as discriminative scoring over a finite action-chunk library, yielding the joint distribution over complete chunks in one pass. Introduces hierarchical prefix supervision and prefix-compatible caching for instant branch switching when blocked, and CPPO for online optimization of ordered candidate portfolios. Reports 55.8% and 52.6% SR on R2R-CE and RxR-CE unseen.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Mechanism-level analogies: (1) summing probability over candidate continuations that share a prefix is a cheap consensus signal for choosing the next hexgen command/pointer under best-of-N or beam search; (2) a prefix-compatible cache of backup branches maps to keeping alternative program-prefix branches so that when the verifier/partial executor rejects a step we switch without re-decoding; (3) the SFT -&gt; DAgger -&gt; RL recipe matches our repair-distillation direction.</dd>
-    <dt>Additional context</dt>
-    <dd>Navigation domain; small measured benefit from multi-trajectory caching. The approach depends on enumerating a small finite chunk space, which our program space is not, though local command+face-pointer steps could be enumerated. No code link observed.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.36</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.45</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.22428</span>
   </div>
 </a>
 
@@ -442,9 +442,35 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.34796">
+  <div class="card-head">
+<span class="rank">#2</span>    <span class="badge" title="composite RICE score">0.095</span>
+    <span class="card-title">A Transformer encoder-decoder writes the tree as a sequence of input-index tokens and n...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper proposes ARTS, which generates tree topology directly as a linear-length sequence of input indices and parentheses, so that input selection and hierarchy are expressed in one output. Ablations show that grounding index tokens to inputs is critical and that resampling equivalent serializations improves exact reconstruction. ARTS roughly doubles the exact accuracy of two pairwise baselines on simulated BESIII events and transfers to cell-lineage reconstruction after swapping the input encoder.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Closely matches hexgen&#39;s setup: a small encoder-decoder emitting pointers into a small input set (up to about 16 items) plus structural tokens. Two cheap transfers: (1) resample semantically equivalent program orderings (commuting block/sweep/projection commands, permuted argument orders) as training targets instead of one canonical order, which gave +6.4 points at matched training budget with the gain growing with size; (2) range and uniqueness masks on pointer tokens at decode time. The serialization-multiplicity-corrected confidence score could also rank best-of-N candidates before running the mesher, and index-identity embeddings are worth checking for faces that are congruent and so look identical to the pointer head.</dd>
+    <dt>Additional context</dt>
+    <dd>The large positional-embedding ablation is partly specific to fixed index tokens; a pointer head that scores encoder states already grounds its choices, so expect less there. The resampling result is the most transferable, but it assumes a known equivalence group, and for hexgen one must verify which command reorderings leave the executed mesh unchanged. Fixed position identities also introduce order dependence, which costs about 2 points under random input order. Trees have simpler syntax than a DSL with coordinates, and there is no execution feedback. Parenthesis balance is not listed among the decoding constraints. No code link found in the text.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.45</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.90</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.58</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.5</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.34796</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2608.16485">
   <div class="card-head">
-<span class="rank">#2</span>    <span class="badge" title="composite RICE score">0.093</span>
+<span class="rank">#3</span>    <span class="badge" title="composite RICE score">0.093</span>
     <span class="card-title">HiFi-BRep is a two-stage VAE + latent-diffusion pipeline for B-Rep generation. The topo...</span>
   </div>
   <dl class="fields">
@@ -470,7 +496,7 @@
 <a class="card"
    href="https://arxiv.org/abs/2611.37420">
   <div class="card-head">
-<span class="rank">#3</span>    <span class="badge" title="composite RICE score">0.090</span>
+<span class="rank">#4</span>    <span class="badge" title="composite RICE score">0.090</span>
     <span class="card-title">Abra-CAD reads candidate construction tools (extrusions, defeatured-body extrusions, ho...</span>
   </div>
   <dl class="fields">
@@ -496,7 +522,7 @@
 <a class="card"
    href="https://arxiv.org/abs/2609.26420">
   <div class="card-head">
-<span class="rank">#4</span>    <span class="badge" title="composite RICE score">0.087</span>
+<span class="rank">#5</span>    <span class="badge" title="composite RICE score">0.087</span>
     <span class="card-title">Sample-simulate-select (S3) draws N candidates per prompt from a frozen text-to-motion...</span>
   </div>
   <dl class="fields">
@@ -522,7 +548,7 @@
 <a class="card"
    href="https://arxiv.org/abs/2611.34928">
   <div class="card-head">
-<span class="rank">#5</span>    <span class="badge" title="composite RICE score">0.081</span>
+<span class="rank">#6</span>    <span class="badge" title="composite RICE score">0.081</span>
     <span class="card-title">DART starts from a rejected greedy trace, has the model segment it into reasoning steps...</span>
   </div>
   <dl class="fields">
@@ -546,9 +572,35 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.35089">
+  <div class="card-head">
+<span class="rank">#7</span>    <span class="badge" title="composite RICE score">0.079</span>
+    <span class="card-title">A single pipeline (CadQuery execution, Gmsh tetrahedral meshing, CalculiX static FEA) s...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper introduces PhysCAD-Bench, a simulation-screened text-to-CadQuery benchmark with stage-wise pipeline reachability, geometry consistency and a Strict Static Pass criterion. It uses the same pipeline offline to build preference pairs, so that a supervised CAD program generator can be improved with DPO without simulator calls during gradient updates. The resulting model raises Strict Static Pass from 60.0% to 78.5% and the joint static-and-geometric pass rate from 35.0% to 50.8% on 1,200 test prompts.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>The offline loop maps almost one-to-one onto hexgen: best-of-N candidates are already screened by a frozen verifier, so pass/fail siblings for the same B-rep can become DPO pairs, using the failures that rejection-sampled SFT throws away. Also transferable: requiring an executable SFT prior before DPO (DPO from the base model did almost nothing), near-duplicate pair filtering, capping pairs per part, gating chosen samples on fidelity as well as the target criterion to limit reward gaming, selecting checkpoints by joint verifier pass rate rather than validation loss, and logging the stage at which each program fails.</dd>
+    <dt>Additional context</dt>
+    <dd>Most of the gain is in post-solve static reliability; executability was already 93.7% after SFT and moved about 2 points, and pairs required both programs to solve, so this is not direct evidence that DPO fixes programs that fail to compile or mesh. Hexgen would need pairs that include invalid programs, which is untested here. Median volume ratio among SSP passes rose from 1.28 to 1.73, a sign of gaming by thickening. Meshing is tetrahedral. The ablation does not cleanly separate the physics signal from geometric filtering (Chosen-CD ranking did as well as SSP+CD). The model is an 8B pretrained LLM, not a 27M decoder. No code link found in the text.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.60</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.90</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.58</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.35089</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2609.01441">
   <div class="card-head">
-<span class="rank">#6</span>    <span class="badge" title="composite RICE score">0.078</span>
+<span class="rank">#8</span>    <span class="badge" title="composite RICE score">0.078</span>
     <span class="card-title">Defines a per-edge structural invariant, edge-girth g_e (length of the shortest cycle t...</span>
   </div>
   <dl class="fields">
@@ -574,7 +626,7 @@
 <a class="card"
    href="https://arxiv.org/abs/2608.25622">
   <div class="card-head">
-<span class="rank">#7</span>    <span class="badge" title="composite RICE score">0.077</span>
+<span class="rank">#9</span>    <span class="badge" title="composite RICE score">0.077</span>
     <span class="card-title">RefineCut is a two-stage training recipe plus a closed-loop inference procedure for a c...</span>
   </div>
   <dl class="fields">
@@ -600,7 +652,7 @@
 <a class="card"
    href="https://arxiv.org/abs/2608.25608">
   <div class="card-head">
-<span class="rank">#8</span>    <span class="badge" title="composite RICE score">0.075</span>
+<span class="rank">#10</span>    <span class="badge" title="composite RICE score">0.075</span>
     <span class="card-title">A wall-first network reuses the Raster2Seq backbone (ResNet features + deformable-atten...</span>
   </div>
   <dl class="fields">
@@ -620,58 +672,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2608.25608</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2609.04697">
-  <div class="card-head">
-<span class="rank">#9</span>    <span class="badge" title="composite RICE score">0.075</span>
-    <span class="card-title">SQL-Zero is a proposer-solver self-play framework in which a challenger and a solver bo...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper contributes SQL-Zero, an execution-verified self-play framework that trains a Text-to-SQL solver with zero annotated NL-SQL pairs, using only database schemas, contents, and execution as ground truth. Under a controlled common evaluation pipeline, self-play improves over the zero-shot base by 6.6 points at 3B and 7.3 points at 7B on BIRD dev, and the 3B model also transfers to unseen Spider databases and paraphrased questions. They additionally show the self-play solver outperforms a matched control trained on human BIRD gold labels over the same databases, though an exact paired statistical test does not resolve that margin, and that self-play still adds gains on top of a strong supervised initialization (OmniSQL-7B).</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Strongly applicable to hexgen&#39;s self-play/verifier-in-the-loop and structural-validity priorities. SQL-Zero&#39;s core mechanism -- a challenger that proposes execution-verified tasks calibrated to be &#39;hard but solvable&#39; for the current model, used to drive RL training of a solver against a frozen oracle -- is directly analogous to training hexgen against its frozen mesh verifier. The difficulty-targeting curriculum (weight/sample training pairs by the current model&#39;s hit rate rather than uniformly) is a transferable idea for hexgen&#39;s inverse-factory sampling, even without a full adversarial challenger. The three-tier minimal reward (full credit for verifier-passing match, partial credit for &#39;compiles but fails verifier&#39;, zero for &#39;does not compile&#39;) is a simple, directly transferable reward-shaping pattern for any best-of-N or RL-style hexgen training signal. The template-deduplication/repetition-penalty mechanism for preventing generator diversity collapse is also relevant if hexgen&#39;s inverse factory is ever extended with a learned task-proposing component.</dd>
-    <dt>Additional context</dt>
-    <dd>Strong conceptual match for problem #6 (self-play/verifier-in-the-loop training) and partially #1 (execution-guided generation), despite the domain (text-to-SQL) and model scale (3B/7B LLM) being very different from hexgen&#39;s 27M graph-transformer. Key caveat to carry forward: the self-evolution loop does not compound past the first iteration, and at larger model scale the curriculum trades in-domain gains for transfer degradation -- a useful cautionary data point if hexgen ever moves from a static inverse-factory + best-of-N setup toward a full proposer-solver self-play loop. The difficulty-targeted sampling idea could likely be adopted more cheaply than the full challenger: just weight/sample harder (B-rep, program) pairs by current-model hit rate. Code is released at an anonymized repository link.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.90</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.83</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2609.04697</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2609.09572">
-  <div class="card-head">
-<span class="rank">#10</span>    <span class="badge" title="composite RICE score">0.074</span>
-    <span class="card-title">The paper establishes finite-sample risk bounds for mixed training (synthetic and real...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper proves that mixed training (synthetic and real data combined throughout SGD) induces strong model collapse -- a persistent excess-risk floor -- while two-stage training, which restricts synthetic data to an initial stage, avoids this floor entirely, showing collapse is not inevitable under a simple data curriculum. It further derives scaling laws under a random sketch model showing larger models can amplify synthetic-induced degradation under mixing, quantifies how high-quality synthetic pretraining can reduce bias in two-stage training, and gives an exact finite-sample condition for two-stage training to strictly outperform real-data-only training.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>hexgen trains on a mixture of synthetic &#39;inverse factory&#39; (B-rep, program) pairs and real, auto-labeled CAD parts -- exactly the mixed-vs-staged synthetic/real training regime this paper analyzes. Its core finding -- that mixing synthetic and real data throughout training can induce a persistent excess-risk floor (model collapse) that a two-stage curriculum (synthetic first, then real-only fine-tuning) avoids -- is directly actionable: it suggests hexgen should consider a staged synthetic-then-real curriculum (or at least measure for a collapse floor under its current mixed training) rather than assuming naive mixing is safe, and its finite-sample condition for when synthetic data helps gives a concrete criterion for how much/what-quality synthetic &#39;inverse factory&#39; data to keep relative to real CAD data (care area 2: data-diversity vs data-volume tradeoffs for geometric generation).</dd>
-    <dt>Additional context</dt>
-    <dd>This is a theory paper in linear regression, not a directly applicable algorithm -- transfer to hexgen&#39;s nonlinear graph-transformer setting is by analogy only. Still, the qualitative finding (mixed synthetic/real training can induce a collapse floor; staged training avoids it) is a specific, testable hypothesis worth checking empirically against hexgen&#39;s own synthetic-vs-real training mixture and curriculum ordering.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.50</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.72</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.41</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2609.09572</span>
   </div>
 </a>
 
