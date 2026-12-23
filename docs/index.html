@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-22</title>
+<title>hexgen digest — 2026-12-23</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-22 · 12 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-23 · 16 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -258,6 +258,32 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.37372">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.032</span>
+    <span class="card-title">A language model proposes a program structure plus alternative implementations; type-di...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>PANSci is a physics-aware neuro-symbolic framework that combines language-model reasoning with type-directed symbolic search for scientific program synthesis. The authors report a large increase in successful runs across five scientific domains and large reductions in completion tokens per accepted program. They also analyse the candidate spaces, finding that most failed searches had exhausted every available implementation.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Split of labour for structural validity: let the hexgen decoder emit a command skeleton (block/sweep/projection sequence) and have a typed symbolic search fill face pointers and coordinates from the closed vocabulary, pruned by geometric type compatibility and run against the frozen verifier. The candidate-space reconstruction is also a useful diagnostic: separate failures where the right program was never in the search space from failures of ranking.</dd>
+    <dt>Additional context</dt>
+    <dd>Only the abstract was available, so the type system, search procedure and baselines could not be checked. On the combustion set the gain was token cost, not acceptance rate. It uses general LLMs, not a small trained decoder, so the benefit for a 27M model is unproven.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.55</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.72</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.41</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.37372</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.24648">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.031</span>
@@ -280,6 +306,58 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.24648</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.36843">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.029</span>
+    <span class="card-title">Online post-training of the TRELLIS.2 Stage-2 flow model. For each image, K=8 samples a...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper diagnoses where topology irregularities arise in TRELLIS.2 and identifies Stage-2 shape-latent generation as a major source. It proposes TopoFT, which converts mesh-level topology feedback into per-token attributions and trains with an anchored dual-branch objective that stays bounded for negative feedback. It reports fewer topology defects on four unseen benchmarks without systematic loss of geometric fidelity, better downstream simplification and slicing, and transfer to a second generator, LATO.2.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Localized credit from a global verifier. Hexgen&#39;s checks (inverted elements, surface-match error, missed feature edges) can be traced to the block/sweep/projection command that created the offending elements, giving per-command advantages within a best-of-N group instead of one pass/fail per program. Also borrowable: learning from failed samples through a bounded negative term, refreshing the sampling model each round, and a complexity term so the policy cannot pass checks by emitting trivial programs.</dd>
+    <dt>Additional context</dt>
+    <dd>The loss is specific to flow matching; an autoregressive decoder would need a token-level policy-gradient or unlikelihood analogue. The exact decomposition relies on an additive cost, whereas compile failure is not additive. The ablation is encouraging: positive-only feedback barely helped, which is a caution for rejection-sampled SFT. Training took about 46 GPU-hours for a 4B model. A project page is given but no code repository appears in the text read.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.55</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.36843</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.37479">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.026</span>
+    <span class="card-title">Defines tail alignment, the normalized covariance of proxy quantile and true reward abo...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper shows that best-of-N under a misaligned proxy can rise and fall more than once as N grows, and bounds the number of turning points using tail alignment. It proves that a single choice of pooling intervals makes the curve nondecreasing and maximizes expected true reward at every budget among score-monotone selection rules. It shows failure cases for ensembling, soft best-of-N and budget truncation, and finds prompts with two turning points on AlpacaFarm and WritingBench.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Applies to ranking among best-of-N programs with a soft score (model log-probability, learned critic, or a weighted quality score) before or alongside the frozen verifier. On parts with verifier labels, estimate tail alignment of that score and tie score ranges where a higher score does not mean a better mesh. The ensembling result is a caution about summing scaled-Jacobian, aspect-ratio and fidelity terms into one ranking score.</dd>
+    <dt>Additional context</dt>
+    <dd>Hexgen&#39;s verifier is a hard pass/fail check, so when it is the target there is little proxy misalignment and pass rate can only rise with N; the result matters only for soft ranking or for quality the verifier does not measure. Pooling was proved and illustrated synthetically but not tested empirically with learned intervals. It does nothing for parts with zero valid samples.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.20</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.68</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.5</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.37479</span>
   </div>
 </a>
 
@@ -384,6 +462,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.35406</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.37246">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.009</span>
+    <span class="card-title">A code-driven F-rep kernel: YAML programs are interpreted into a CSG tree of signed dis...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>TorchCAD is a differentiable, GPU-parallel, code-driven geometry kernel with referenceable faces and edges. It contributes differentiable residuals for face-to-face constraints, differentiable mesh extraction with sharp edges and labels that persist under parameter and topology changes, and a differentiable solid-to-solid interference metric. Each is demonstrated in one case study: tolerance allocation, cold-plate optimization and robotic-assembly co-design.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Face provenance by construction: naming each face by the CSG leaf that produced it gives stable pointer targets when the inverse factory varies parameters, and could label which program command generated each B-rep face as auxiliary supervision. The batched kernel could also generate parametric training parts, and the winning margin suggests a soft measure of how close a referenced face is to disappearing.</dd>
+    <dt>Additional context</dt>
+    <dd>Produces labelled triangle or tetrahedral meshes, not hexahedral ones, and outputs F-rep solids, not the B-rep graphs hexgen consumes, so a conversion step would be needed. The authors say it is not peer reviewed and lack thorough evaluation or compute comparisons. Shared labels for split faces mirror our congruent-face pointer ambiguity without solving it.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.36</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.70</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">7.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.37246</span>
   </div>
 </a>
 
