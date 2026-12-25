@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-24</title>
+<title>hexgen digest — 2026-12-25</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-24 · 19 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-25 · 21 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -128,6 +128,32 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.40621">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.087</span>
+    <span class="card-title">Samples five candidates per question from the starting model and scores each with a str...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper defines structural (topological) hallucinations in generated SQL and argues they are largely a ranking failure, since the model often samples a valid query but does not rank it first. It proposes RM-DPO, an offline preference-tuning method that uses schema-only risk scores, single-edit contrast pairs and a per-pair dynamic margin. It reports lower structural error rates and higher execution accuracy than graph-based training methods and than other preference objectives trained on the same pairs, without gold SQL or execution.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Direct template for the structural-validity problem. (1) Turn the frozen verifier&#39;s stages into a lexicographic severity (parse failure, invalid face reference or disconnected block structure, inverted elements, quality bounds) and build pairs from the best and worst of the existing best-of-N samples per part. (2) Corrupt a verified program in exactly one place (wrong face pointer, dropped projection, wrong sweep target) to get minimal-contrast pairs. (3) Use the severity-dependent margin so near-ties on mesh quality do not override the model&#39;s ranking. First measure how many failing parts have at least one passing sample, since that is the headroom for any preference method.</dd>
+    <dt>Additional context</dt>
+    <dd>The structural error rate is computed with the same hard checks used to build the training signal, so its drop is partly by construction; execution accuracy is the independent evidence. Hexgen has a cheap, exact verifier, so the no-execution selling point matters less than the pair construction and margin. Results are on pretrained 0.8B-7B language models, not a 27M model trained from scratch. The per-pair margin adds complexity; ODPO on the same pairs gets part of the gain (54.4% EX, 16.3% STHR) and is a simpler first baseline. No code link found in the text.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.65</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.96</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.56</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.40621</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.35089">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.079</span>
@@ -150,58 +176,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.35089</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.28864">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.071</span>
-    <span class="card-title">Identify the offline target as the accuracy-optimal reference projection (zero-temperat...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper characterizes offline RLVR&#39;s target as the minimum-KL reference-supported policy with unit verifier accuracy and proposes APEX to fit it from logged verifier-labeled rollouts. It provides consistency and finite-sample accuracy-gap bounds explaining the bias-variance trade-off of weighted and rejection-sampling SFT. Experiments on GSM8K, BigMath and Search-R1 show gains, largest in groups with mixed correct/incorrect samples.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Directly applicable to our best-of-N flywheel: we already log N candidates per B-rep with binary frozen-verifier labels and currently do rejection-sampled SFT. APEX would let us also learn from the failing candidates (push mass away from invalid programs) with a principled objective, and its theory says to prioritize parts with mixed pass/fail groups and choose N so Nq(1-q) is large.</dd>
-    <dt>Additional context</dt>
-    <dd>Experiments are on LLM math/search; our 27M model and DSL programs should be fine since the objective is model-agnostic. Parts where all N fail (common on real-CAD domain gap) give no signal — needs a separate repair or exploration mechanism. Compare against PMPO-style positive/negative likelihood baselines too.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.55</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.84</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.46</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.28864</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.29096">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.045</span>
-    <span class="card-title">Group a suite&#39;s tests by the pass/fail column they produce over twenty programs sampled...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper defines the effective constraint count of a verifier suite as the number of distinct pass/fail signatures over sampled programs, and shows it is far smaller than the test count in practice. In a controlled RLVR experiment over 9,535 tasks, choosing reward tests from distinct clusters improves single-attempt reliability (pass@1) over redundant tests at equal test count.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Our frozen verifier is a conjunction of checks (compile, zero inverted elements, scaled-Jacobian, aspect ratio, surface-match, feature-edge capture, element budget). Computing pass/fail signatures of each check over best-of-N samples would reveal which checks are redundant vs. truly discriminating, and suggests building rejection-sampling/reward signals from a diverse set of check-clusters (or graded per-check rewards) rather than a single binary pass — useful when tuning the verifier-in-the-loop flywheel.</dd>
-    <dt>Additional context</dt>
-    <dd>Cheap diagnostic, no training required to compute the constraint count. The RL gain is modest (~1.5 pass@1 points) and generated-suite specific; transfer to a geometric verifier is by analogy. Pairs naturally with APEX-style offline use of verifier labels.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.30</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.46</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.29096</span>
   </div>
 </a>
 
@@ -362,6 +336,32 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.40941">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.028</span>
+    <span class="card-title">Each candidate writes grounding facts from a closed relation vocabulary, a restricted t...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper introduces Sketch, an output format pairing a typed program with a directly stated answer, and CCV, a training-free selection rule that trusts a candidate when the two agree. It gives an exact condition under which agreement raises per-candidate precision without assuming the two are independent. On four geometry evaluation sets it reports a 10.4-point gain over majority voting, with no extra model calls on an existing candidate pool.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Have the decoder also predict cheap checkable properties of its own output, such as expected element count, block count or the set of faces each boundary should cover, then compare them with what the mesher actually produces. Agreement could rank programs that all pass the frozen verifier, or flag passes that the verifier&#39;s checks do not cover. The likelihood-ratio test is a quick offline way to decide whether any such auxiliary signal is worth using before building it.</dd>
+    <dt>Additional context</dt>
+    <dd>The setting lacks a ground-truth checker at test time, which is why agreement is so useful there. Hexgen already has a deterministic verifier, so the main gain does not carry over; the residual use is tie-breaking among passing programs and catching verifier blind spots. It does not raise the rate of valid programs. Program and answer are decoded in one pass and are positively correlated, so an auxiliary prediction by the same decoder will share its errors. Code, rollout pools and an audit script are released.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.20</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.72</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.5</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.40941</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.37479">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.026</span>
@@ -440,32 +440,6 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2612.29253">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.023</span>
-    <span class="card-title">CodeVerifier is a generative verifier that judges code states (complete programs, inter...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper introduces CodeVerifier, a 2B–9B generative verifier for evolving code states that outputs a verdict plus repair-relevant line regions. It grounds verdicts in execution outcomes and regions in observed successful repairs, and trains with field-wise routed policy-gradient feedback instead of a merged scalar reward. It shows the verifier can substitute for extra test execution and improve candidate selection and RLVR task success.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>A learned critic over partial hexgen programs (prefixes) that predicts whether the frozen verifier will eventually pass, trained from our own execution outcomes, could drive value-guided beam/best-of-N search and early pruning. The &#39;repair-region&#39; head is analogous to localizing which DSL commands/face pointers must change, which could supervise a repair/edit model (DAgger-style). Field-wise separate rewards (verdict vs localization) is a transferable training trick.</dd>
-    <dt>Additional context</dt>
-    <dd>Domain is LLM code generation at 2B–9B scale; our model is 27M and our verifier is cheap and deterministic, so the latency argument is weaker for us — the main value is judging *incomplete* programs that cannot yet be executed. Repair-grounded region labels require pairs of failed→fixed programs, which our inverse factory could synthesize by corrupting valid programs.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.50</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.46</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">6.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.29253</span>
-  </div>
-</a>
-
-<a class="card"
    href="https://arxiv.org/abs/2612.39703">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.023</span>
@@ -488,6 +462,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.39703</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.40646">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.023</span>
+    <span class="card-title">Adds one node per reasoning step to a question-schema graph and links each step to the...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper proposes iCoT-SQL, which encodes chain-of-thought steps as typed nodes in the input graph of an encoder-decoder parser rather than as text. It reports gains over graph-based parsers on the same T5 backbones, concentrated on hard queries. A controlled comparison giving the same rationale as plain text attributes a further 2-3 points to the graph encoding.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Suggests a two-stage hexgen decoder: first predict a short plan (for example, which faces form each block or sweep), add each plan step as a node in the B-rep graph with typed edges to the faces it uses, then decode the program conditioned on the extended graph. The edge types and shortest-path biases fit an encoder that already uses Graphormer-style attention. Inverse-factory programs give ground-truth plans for free.</dd>
+    <dt>Additional context</dt>
+    <dd>The baseline GRL-SQL is the authors&#39; own re-implementation because its code is not public. The method needs a second model for the rationale, doubling parameters in the basic setting. Default training rationales are written with the gold SQL visible, which test-time ones are not; the authors&#39; gold-free control costs 1.2 and 3.1 points. The attention biases themselves are not new. Same authors as RM-DPO (2612.40621). No code link found in the text.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.40</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.60</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.52</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.5</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.40646</span>
   </div>
 </a>
 
@@ -544,6 +544,32 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.40635">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.012</span>
+    <span class="card-title">A first decoder proposes visiting orders with only a soft capacity penalty. A determini...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper presents CARGO, an explore-compile-refine framework that separates proposing an order from making it feasible. It characterizes when an order can be run directly and proves that the compiler returns a feasible route for every balanced order. It reports the best quality among the neural solvers tested, including transfer from training sizes up to 50 to sizes 100 and 200 without retraining.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>The proposal-compile-refine split is the transferable idea. Let the decoder propose a loose block or sweep plan, use a deterministic repair step to turn it into a program that compiles, then use statistics from the repaired, verified programs to bias pointer logits in another decoding pass on the same part, with no weight updates. The rule that learned bias acts only within a hard admissible-action mask also applies to grammar-constrained decoding.</dd>
+    <dt>Additional context</dt>
+    <dd>The feasibility guarantee rests on a simple running-sum constraint where an admissible action always exists. Hex-mesh validity is global and geometric, so no equivalent compiler is known and the guarantee does not transfer. The ablation shows refinement contributes more than explore-compile. The full setting is slow (about 20 s at N=200 versus about 0.3 s for CaDA), and classical LKH still finds better routes. No code link found in the text.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.35</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.52</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">7.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.40635</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.35406">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.012</span>
@@ -566,6 +592,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.35406</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.41332">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.010</span>
+    <span class="card-title">Samples assignment configurations from a design matrix, writes expert-revised briefs ar...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper introduces CADFlow, a benchmark of 130 professional CAD assignments across five domains with a two-track evaluation of functional correctness, engineering quality and visual quality. It evaluates twelve multimodal models and reports that the best scores 71.93 out of 100 and most score below 50. It finds that basic geometry is handled much better than assembly, export and manufacturing requirements.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Mostly evaluation practice. The all-checks-must-hold scoring per functional unit and gating on critical items could inform how hexgen reports partial progress across verifier stages. The design-matrix-plus-rejection approach is one way to spread synthetic part coverage. The finding that starting from a clean intermediate state helps suggests measuring hexgen from correct program prefixes to locate where errors compound. Its use of Zero-to-CAD 1M renders points to a possible source of CAD programs and STEP solids.</dd>
+    <dt>Additional context</dt>
+    <dd>No training method and no hex-meshing or B-rep learning. Tasks are far larger than single 7-15 face parts. The strongest evaluated model is also the judge, and checklists were generated and checked by models that are themselves evaluated, which is a bias risk despite expert review. The paper lists a project page, code and benchmark, but the extracted text gives no URL.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.10</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.30</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.52</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">1.5</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.41332</span>
   </div>
 </a>
 
@@ -728,9 +780,35 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.40621">
+  <div class="card-head">
+<span class="rank">#6</span>    <span class="badge" title="composite RICE score">0.087</span>
+    <span class="card-title">Samples five candidates per question from the starting model and scores each with a str...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper defines structural (topological) hallucinations in generated SQL and argues they are largely a ranking failure, since the model often samples a valid query but does not rank it first. It proposes RM-DPO, an offline preference-tuning method that uses schema-only risk scores, single-edit contrast pairs and a per-pair dynamic margin. It reports lower structural error rates and higher execution accuracy than graph-based training methods and than other preference objectives trained on the same pairs, without gold SQL or execution.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Direct template for the structural-validity problem. (1) Turn the frozen verifier&#39;s stages into a lexicographic severity (parse failure, invalid face reference or disconnected block structure, inverted elements, quality bounds) and build pairs from the best and worst of the existing best-of-N samples per part. (2) Corrupt a verified program in exactly one place (wrong face pointer, dropped projection, wrong sweep target) to get minimal-contrast pairs. (3) Use the severity-dependent margin so near-ties on mesh quality do not override the model&#39;s ranking. First measure how many failing parts have at least one passing sample, since that is the headroom for any preference method.</dd>
+    <dt>Additional context</dt>
+    <dd>The structural error rate is computed with the same hard checks used to build the training signal, so its drop is partly by construction; execution accuracy is the independent evidence. Hexgen has a cheap, exact verifier, so the no-execution selling point matters less than the pair construction and margin. Results are on pretrained 0.8B-7B language models, not a 27M model trained from scratch. The per-pair margin adds complexity; ODPO on the same pairs gets part of the gain (54.4% EX, 16.3% STHR) and is a simpler first baseline. No code link found in the text.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.65</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.96</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.56</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.40621</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2611.34928">
   <div class="card-head">
-<span class="rank">#6</span>    <span class="badge" title="composite RICE score">0.081</span>
+<span class="rank">#7</span>    <span class="badge" title="composite RICE score">0.081</span>
     <span class="card-title">DART starts from a rejected greedy trace, has the model segment it into reasoning steps...</span>
   </div>
   <dl class="fields">
@@ -756,7 +834,7 @@
 <a class="card"
    href="https://arxiv.org/abs/2612.35089">
   <div class="card-head">
-<span class="rank">#7</span>    <span class="badge" title="composite RICE score">0.079</span>
+<span class="rank">#8</span>    <span class="badge" title="composite RICE score">0.079</span>
     <span class="card-title">A single pipeline (CadQuery execution, Gmsh tetrahedral meshing, CalculiX static FEA) s...</span>
   </div>
   <dl class="fields">
@@ -782,7 +860,7 @@
 <a class="card"
    href="https://arxiv.org/abs/2609.01441">
   <div class="card-head">
-<span class="rank">#8</span>    <span class="badge" title="composite RICE score">0.078</span>
+<span class="rank">#9</span>    <span class="badge" title="composite RICE score">0.078</span>
     <span class="card-title">Defines a per-edge structural invariant, edge-girth g_e (length of the shortest cycle t...</span>
   </div>
   <dl class="fields">
@@ -808,7 +886,7 @@
 <a class="card"
    href="https://arxiv.org/abs/2608.25622">
   <div class="card-head">
-<span class="rank">#9</span>    <span class="badge" title="composite RICE score">0.077</span>
+<span class="rank">#10</span>    <span class="badge" title="composite RICE score">0.077</span>
     <span class="card-title">RefineCut is a two-stage training recipe plus a closed-loop inference procedure for a c...</span>
   </div>
   <dl class="fields">
@@ -828,32 +906,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2608.25622</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2608.25608">
-  <div class="card-head">
-<span class="rank">#10</span>    <span class="badge" title="composite RICE score">0.075</span>
-    <span class="card-title">A wall-first network reuses the Raster2Seq backbone (ResNet features + deformable-atten...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper compares two ways of extracting vector geometry (walls, openings, rooms) from a single trained floorplan-vectorization network -- emitting the geometry as an autoregressive coordinate sequence versus detecting it from dense heatmaps and assembling a graph -- and shows which one wins depends on scan domain and plan size rather than being universally better. It also tests whether the room-centric versus wall-first output representation is what drives topological quality, and finds instead that a deterministic reconciliation/post-processing step and evaluation convention explain most of the difference, with the representation itself contributing mainly a coverage limitation. Building on this, the authors show that combining the two systems&#39; outputs after generation (fusion) helps substantially, while feeding one system&#39;s output as an input prior to the other does not. They release an edit-cost evaluation metric and a new redistributable floorplan-vectorization benchmark (ResPlan-FP) along with corrected annotations for an existing dataset.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Several mechanisms are transferable by analogy even though the paper is 2D raster floorplan vectorization, not B-rep/CAD: (1) grammar/type-masked decoding that restricts the next token to what the output grammar allows at each step directly parallels our need for structural validity in the hexgen DSL decoder (e.g. masking to forbid referencing not-yet-emitted faces/points or duplicate IDs). (2) The training-free &#39;detect&#39; readout -- reading structure from a dense/graph representation instead of full autoregressive emission -- is a useful design pattern for our pointer/copy addressing over the B-rep face graph, and their finding that autoregressive decoding degrades with output length while dense detection does not is a relevant caution for our program-length scaling. (3) Their deterministic post-hoc reconciliation/repair step (welding, dedup) that guarantees a validity property (no double walls) after generation is analogous to using our frozen verifier&#39;s checks as a deterministic repair pass rather than relying purely on generation-time validity. (4) Their closed-form condition for when combining two candidate outputs helps (donor purity &gt; half the base F1) offers a reusable diagnostic for deciding when/how to fuse or select among best-of-N program candidates. (5) Their negative result on input-side conditioning (a deterministic re-encoding of the same evidence a model already sees adds no information, formalized via I(Y;D|X) &lt;= H(D|X) = 0 for deterministic D) is a useful caution against expecting gains from feeding a decoder a second deterministic view of the same B-rep it already encodes, unless the added signal is genuinely new (e.g., stochastic search or execution feedback). (6) The edit-cost metric concept -- scoring drafts by repair effort rather than pass/fail -- could inspire an analogous &#39;verifier-fix-distance&#39; metric for hexgen programs beyond binary structural validity.</dd>
-    <dt>Additional context</dt>
-    <dd>This is a single-author arXiv preprint (Aug 2026, not obviously peer reviewed) in an unrelated application domain (2D raster floorplan vectorization/CV), so nothing here is directly reusable as code or a component -- the value is purely as design-pattern inspiration. The two most transferable ideas are (a) grammar/type-masked autoregressive decoding for structural validity and (b) a training-free/lightweight &#39;detect&#39; alternative to full autoregressive emission, both aligned with our top-priority structural-validity and pointer/graph-transformer problems. The negative input-side-conditioning result and the fusion purity condition are also worth keeping in mind when designing any candidate-combination or self-conditioning scheme for hexgen. Treat the applicability as analogical/tangential rather than a load-bearing citation.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.45</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.83</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2608.25608</span>
   </div>
 </a>
 
