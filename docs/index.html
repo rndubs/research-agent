@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-29</title>
+<title>hexgen digest — 2026-12-30</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-29 · 19 new item(s) in the last 7 day(s)</p>
+<p class="meta">2026-12-30 · 23 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -124,6 +124,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.40621</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.46786">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.084</span>
+    <span class="card-title">A planner evolves 780 verified seeds into a varied corpus by editing one modeling eleme...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper presents Step-Opt++, a data synthesis and training framework for LLM optimization modeling that learns only from verified examples. Its data engine makes small targeted edits to verified seeds, steered toward underrepresented structures. Its training method repairs failed rollouts by local resampling and imitates the repairs the solver verifies, giving positive examples on problems where every initial sample failed. The authors report higher average accuracy than prior specialized models on seven benchmarks.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>The repair loop maps closely onto hexgen. Take a failed program, use the verifier&#39;s failure type to choose where to cut (compile error: at or before the failing command; inverted elements or surface mismatch: any earlier command), keep the prefix, resample the suffix from the current decoder, accept if the verifier level does not drop, and add verified repairs to SFT weighted by how rarely that part is solved. This works without the RL term. The planner idea also applies to the inverse factory: edit one command of a verified program at a time and steer sampling toward rare face counts or command types.</dd>
+    <dt>Additional context</dt>
+    <dd>The execution-guided step adds 2.28 points over plain GRPO, most of it on one benchmark (MAMO ComplexLP); on OptMATH it ties full regeneration and on IndustryOR it is lower. No seeds or intervals were seen in the text read. Repair rates come from a warmed-up model that already solves most training rollouts (17.6% fail), so a weaker hexgen decoder may see fewer repairs. Hexgen&#39;s verifier is deterministic, so the LLM judge is not needed. No code link found.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.70</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">1.00</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.46786</span>
   </div>
 </a>
 
@@ -176,6 +202,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.44752</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.46850">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.048</span>
+    <span class="card-title">Problems with no correct program in 16 samples are treated as the sampling frontier. A...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper asks whether solutions found by verifier-guided evolutionary search can improve a model&#39;s direct generation on unseen problems. It reports that evolution helps most on problems where initial sampling finds nothing, and that it finds more distinct solutions there. Fine-tuning on those verified programs solves more held-out hard problems than fine-tuning on solutions found by sampling.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Direct guidance for the best-of-N flywheel: spend extra search only on parts where N samples give no passing program, and use plain sampling elsewhere. Hexgen&#39;s verifier can supply the partial score (compiles, fraction of non-inverted elements, share of faces matched). Recombination could be done without an LLM by swapping or mutating commands between partly successful programs for the same part, then adding one verified program per solved part to SFT. The zero-correct bucket is also a useful split for reporting progress.</dd>
+    <dt>Additional context</dt>
+    <dd>The transfer result is small in absolute terms: 29 against 21 solved of 357, pass@1 1.09% against 0.65%, point estimates with no confidence interval. The two SFT sets may also differ in size and problem coverage, so the gain may come from covering more hard problems rather than from evolution itself. The operator is a 120B LLM that rewrites programs from four parents; a 27M decoder cannot do that, so hexgen would need hand-written mutation and crossover operators. No code link found.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.55</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.90</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.46850</span>
   </div>
 </a>
 
@@ -254,6 +306,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.39734</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.46940">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.034</span>
+    <span class="card-title">After each step, a trained step token is run over the frozen model&#39;s cache and a linear...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper introduces InStep, a small add-on that lets a frozen language model judge each of its own reasoning steps as it writes them. It trains two special tokens with per-layer offsets and a linear head, and leaves the generated text unchanged. The authors report better wrong-step detection than earlier probes and separate reward models on one benchmark, and results close to the strongest 7B reward model on another.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>A cheap per-command critic for the decoder: after each DSL command, run a trained token over the frozen decoder&#39;s cache to predict whether the prefix can still lead to a program that passes. Labels can come from the verifier by rolling out several completions per prefix, or from the first command that fails to execute. The score could prune beams or choose the cut point for repair, without retraining the 27M decoder.</dd>
+    <dt>Additional context</dt>
+    <dd>The key caution is the authors&#39; own: better step detection did not improve best-of-N or beam search, which is the use hexgen would want. Hexgen also has an exact verifier for whole programs and can probably execute many prefixes directly, so a learned critic helps only if execution is slow or prefixes cannot be checked. A 27M decoder may hold weaker self-assessment signal than the 1.7B to 32B models tested. No code link found in the text.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.35</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.72</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.5</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.46940</span>
   </div>
 </a>
 
@@ -488,6 +566,32 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.39531</span>
+  </div>
+</a>
+
+<a class="card"
+   href="https://arxiv.org/abs/2612.46556">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.014</span>
+    <span class="card-title">With a backward policy shared across temperatures, the forward policy at any temperatur...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper shows that changing the reward temperature of a GFlowNet acts as a Doob h-transform of a fixed reference policy, with potentials that are convex and have bounded slope. It builds these properties into a network, the Convex Doob GFlowNet, and reports more accurate sampling at temperatures outside the training range. It also applies GFlowNets to generating classical error-correcting codes, reporting diverse codes that beat a standard construction.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>A possible way to sample varied programs that pass the verifier, instead of many copies of one. The decoder would be fine-tuned with trajectory balance on a graded verifier reward, and a single temperature input would move from exploratory sampling (for training data) to near-greedy sampling (for deployment). The simpler idea to borrow is making the sampling temperature an input rather than only scaling logits, since the paper proves logit scaling cannot represent the right response.</dd>
+    <dt>Additional context</dt>
+    <dd>The experiments use small unconditional problems (grids, length-8 sequences, a small binary matrix), not generation conditioned on an input graph. The method evaluates a potential for every child state, which adds cost for a pointer decoder. In code generation, PPO and a genetic algorithm still found better codes, so this is about diversity rather than validity. A plain best-of-N temperature sweep is the baseline to beat first. Code is released.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.30</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.68</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">7.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.46556</span>
   </div>
 </a>
 
@@ -754,9 +858,35 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.46786">
+  <div class="card-head">
+<span class="rank">#7</span>    <span class="badge" title="composite RICE score">0.084</span>
+    <span class="card-title">A planner evolves 780 verified seeds into a varied corpus by editing one modeling eleme...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper presents Step-Opt++, a data synthesis and training framework for LLM optimization modeling that learns only from verified examples. Its data engine makes small targeted edits to verified seeds, steered toward underrepresented structures. Its training method repairs failed rollouts by local resampling and imitates the repairs the solver verifies, giving positive examples on problems where every initial sample failed. The authors report higher average accuracy than prior specialized models on seven benchmarks.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>The repair loop maps closely onto hexgen. Take a failed program, use the verifier&#39;s failure type to choose where to cut (compile error: at or before the failing command; inverted elements or surface mismatch: any earlier command), keep the prefix, resample the suffix from the current decoder, accept if the verifier level does not drop, and add verified repairs to SFT weighted by how rarely that part is solved. This works without the RL term. The planner idea also applies to the inverse factory: edit one command of a verified program at a time and steer sampling toward rare face counts or command types.</dd>
+    <dt>Additional context</dt>
+    <dd>The execution-guided step adds 2.28 points over plain GRPO, most of it on one benchmark (MAMO ComplexLP); on OptMATH it ties full regeneration and on IndustryOR it is lower. No seeds or intervals were seen in the text read. Repair rates come from a warmed-up model that already solves most training rollouts (17.6% fail), so a weaker hexgen decoder may see fewer repairs. Hexgen&#39;s verifier is deterministic, so the LLM judge is not needed. No code link found.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.70</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">1.00</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.48</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.0</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.46786</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.44518">
   <div class="card-head">
-<span class="rank">#7</span>    <span class="badge" title="composite RICE score">0.083</span>
+<span class="rank">#8</span>    <span class="badge" title="composite RICE score">0.083</span>
     <span class="card-title">A 4B model is fine-tuned on procedural worlds and teacher traces, then writes a state p...</span>
   </div>
   <dl class="fields">
@@ -782,7 +912,7 @@
 <a class="card"
    href="https://arxiv.org/abs/2611.34928">
   <div class="card-head">
-<span class="rank">#8</span>    <span class="badge" title="composite RICE score">0.081</span>
+<span class="rank">#9</span>    <span class="badge" title="composite RICE score">0.081</span>
     <span class="card-title">DART starts from a rejected greedy trace, has the model segment it into reasoning steps...</span>
   </div>
   <dl class="fields">
@@ -808,7 +938,7 @@
 <a class="card"
    href="https://arxiv.org/abs/2612.35089">
   <div class="card-head">
-<span class="rank">#9</span>    <span class="badge" title="composite RICE score">0.079</span>
+<span class="rank">#10</span>    <span class="badge" title="composite RICE score">0.079</span>
     <span class="card-title">A single pipeline (CadQuery execution, Gmsh tetrahedral meshing, CalculiX static FEA) s...</span>
   </div>
   <dl class="fields">
@@ -828,32 +958,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.35089</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2609.01441">
-  <div class="card-head">
-<span class="rank">#10</span>    <span class="badge" title="composite RICE score">0.078</span>
-    <span class="card-title">Defines a per-edge structural invariant, edge-girth g_e (length of the shortest cycle t...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper proposes the per-edge pair (edge-girth, multiplicity) as an unbounded structural descriptor requiring no motif-size budget, and EGAGNN, a gated message-passing architecture that consumes it. On the Zinc-12k regression benchmark at matched ~100k parameters it reaches a test MAE a factor of 3 below the closest gated comparator and beats bounded cycle-count dictionaries unless they are extended to length 8. The authors also prove that on edge-girth-regular graphs the descriptor becomes constant and any model built on it collapses to the 1-WL bound, and verify this holds without exception on all 90 applicable pairs of the BREC isomorphism benchmark.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>The edge-girth + multiplicity pair is a cheap, exact, unbounded-length structural edge feature that could be added to our graph-transformer encoder over the B-rep face-adjacency graph (7-15 faces, so BFS cost is negligible) to give edge-biased attention more topological signal without committing to a fixed cycle-length ceiling -- directly relevant to care area 4 (graph transformers / Graphormer-style edge-biased attention). It is also a candidate mechanism for helping the encoder disambiguate symmetric/orbit-congruent faces (another concern in care area 4), since edges lying on cycles of different lengths receive different values even when nodes look locally identical -- though the paper&#39;s own Proposition 1 shows it provides no help distinguishing graphs where every edge has the same edge-girth/multiplicity (e.g. highly symmetric block structures), which is worth checking against typical B-rep topologies before relying on it for symmetry-breaking.</dd>
-    <dt>Additional context</dt>
-    <dd>This is a small, rigorous, mostly negative-result-aware paper (a single independent-researcher-style academic paper) with released code and a formal expressivity proof, not just an empirical claim -- the kind of paper worth actually reading rather than skimming the abstract. The main risk for us is that B-rep face-adjacency graphs are small (7-15 faces) and may often be edge-girth-regular or close to it (e.g. simple block/box topologies), which is exactly the regime where this descriptor is proven to add nothing; a quick audit of edge-girth variance across our training corpus would tell us whether it&#39;s worth the (very low) implementation cost.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.35</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.67</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2609.01441</span>
   </div>
 </a>
 
