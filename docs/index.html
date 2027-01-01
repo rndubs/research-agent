@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>hexgen digest — 2026-12-31</title>
+<title>hexgen digest — 2027-01-01</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -98,7 +98,7 @@
 </head>
 <body>
 <h1>hexgen digest</h1>
-<p class="meta">2026-12-31 · 20 new item(s) in the last 7 day(s)</p>
+<p class="meta">2027-01-01 · 15 new item(s) in the last 7 day(s)</p>
 
 <h2>New this window</h2>
 <a class="card"
@@ -232,6 +232,32 @@
 </a>
 
 <a class="card"
+   href="https://arxiv.org/abs/2612.51021">
+  <div class="card-head">
+    <span class="badge" title="composite RICE score">0.040</span>
+    <span class="card-title">Each failed rollout is marked at the point just before it goes wrong, and only a short...</span>
+  </div>
+  <dl class="fields">
+    <dt>Contributions</dt>
+    <dd>The paper presents a way to train a robot policy on failed rollouts as well as expert corrections, without a value critic. It gives a theoretical analysis of when guidance away from failures can help, and links the possible gain to how often the policy still picks bad actions at branch points. On seven simulated tasks it reports higher success than HG-DAgger and RECAP when corrections are scarce, and parity with HG-DAgger when every failure has a correction. Three physical tasks show the same ordering on small samples.</dd>
+    <dt>Applicable to our work</dt>
+    <dd>Best-of-N already produces many failed programs that hexgen discards. A verifier-labeled version would add a good/bad token to the decoder input, drop it about 30% of the time, and train on verified programs plus short command windows from failed ones starting at the first bad command. At decoding, the logits with the good label can be pushed away from those with the bad label. The branch point is easy to find for compile errors (the failing command) and harder for inverted elements, where resampling suffixes from each prefix could locate it. The ablations give two concrete rules: do not label the valid prefix as negative, and do not keep the long tail after the failure.</dd>
+    <dt>Additional context</dt>
+    <dd>The method is for continuous flow policies; applying it to discrete token logits is our inference and is not tested here. Most of the gain comes from joint training with negatives rather than from guidance: at 25% corrections, 53 extra successes come from training and 36 from guidance. Where corrections are available for every failure, plain DAgger is as good and cheaper, so if hexgen can repair most failures automatically (templates, suffix resampling), repair distillation should come first. Guidance could also push the decoder toward low-probability invalid tokens, so combine it with grammar masking. The physical results are 10 trials per task. No code link found in the text.</dd>
+  </dl>
+  <div class="chips" aria-label="RICE components">
+    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.45</span></span>
+    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.66</span></span>
+    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.47</span></span>
+    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">3.5</span></span>
+  </div>
+  <div class="card-foot">
+    <span class="view">View paper on arXiv →</span>
+    <span class="pid">2612.51021</span>
+  </div>
+</a>
+
+<a class="card"
    href="https://arxiv.org/abs/2612.45136">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.040</span>
@@ -258,58 +284,6 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2612.39507">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.038</span>
-    <span class="card-title">Re-grades roughly 50,000 rollouts from 20 agent benchmarks with a reference Oracle that...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper measures precision and recall of official verifiers on 20 agent benchmarks and sorts their errors into seven failure modes. It argues that rankings are distorted by how the recall-to-precision ratio varies across models, whereas optimization is limited directly by precision and recall. It shows best-of-n selection raising official pass rates far more than true accuracy, and finds that one round of manual test patching leaves half or more of the disagreements unresolved.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Best-of-N against the frozen verifier can only be as good as the verifier&#39;s precision on each part. Audit a sample of verifier-passing meshes, stratified by part, for defects the checks do not cover, and separately audit rejected programs for false rejections, since low recall multiplies the draws needed by 1/recall. Plot true quality alongside pass rate as N grows before feeding accepted samples back into rejection-sampled SFT, because false passes would be amplified each round.</dd>
-    <dt>Additional context</dt>
-    <dd>Hexgen&#39;s checks are geometric and deterministic, so precision is probably much higher than for the open-ended tasks studied; the paper itself says narrow fixed-schema tasks can be enumerated. The main result is an audit method, not something that raises validity. The Oracle is partly an agentic workflow by the same team, which also cites its own companion verification work. This summary is based on the main text; most of the appendices were not read closely.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.51</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">2.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.39507</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.39734">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.036</span>
-    <span class="card-title">Builds a benchmark of artist-authored assets with paired 3D ground truth, a metric suit...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper introduces Code2Object-Bench, a benchmark of 368 artist-authored 3D assets giving 1,104 tasks with paired ground truth. It proposes a multi-level metric suite covering fidelity, mesh quality and code quality, and reports that high fidelity guarantees neither clean topology nor reliable edits. It also presents Code2Object-Harness, which combines model planning with numerical parameter fitting, gated polygon repair and an optional skill memory, and reports better fidelity and mesh quality than native agents with fewer tokens.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Two mechanisms transfer. (1) Split structure from numbers: let the decoder choose commands and face pointers, then fit the numeric arguments with a deterministic optimizer against surface-match error, instead of relying on the closed coordinate vocabulary alone. (2) Gated local repair: use the verifier&#39;s per-element diagnostics to propose a local program edit and accept it only if quality improves and boundary fidelity stays bounded. The finding that fidelity and mesh quality decouple supports reporting verifier checks separately.</dd>
-    <dt>Additional context</dt>
-    <dd>The extracted text stops in the metrics section, so harness details, ablations and any limitations section were not available here. The work targets Blender meshes and frontier models, not B-reps, hex meshes or a small trained decoder. Its mesh quality metrics concern quad edge flow and normals, not scaled Jacobian. A repository is linked, but its contents were not checked.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.45</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.66</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.0</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.39734</span>
-  </div>
-</a>
-
-<a class="card"
    href="https://arxiv.org/abs/2612.46940">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.034</span>
@@ -332,32 +306,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.46940</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.39129">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.030</span>
-    <span class="card-title">A narrative survey that organizes visual coding, including CAD and procedural 3D, aroun...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper surveys systems that generate, edit and verify programs producing visual artifacts, covering web interfaces, charts, structured graphics, CAD and 3D scenes, animation and documents. It offers a common vocabulary for construction, editing and behavior, and distinguishes learning from correct final programs from learning to act on imperfect intermediate states. It closes with nine proposed research directions.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Useful as a map for the repair-distillation line. Points worth acting on: build correction data as state transitions (executable but geometrically wrong program, diagnosis, corrected program, plus STOP examples), as it describes for IterCAD; prefer the student&#39;s own failures over synthetic corruption, since perturbing correct programs gives cleaner errors than a deployed policy makes; treat hard validity as a constraint rather than a term that can be traded off; and keep all variants of one source part in the same data split. It also points to DeepCAD, ShapeAssembly, CAD-Assistant and CADTests.</dd>
-    <dt>Additional context</dt>
-    <dd>A survey, so there is nothing to implement directly; IterCAD is the primary source worth reading next. Several recommendations are labeled by the authors as proposals rather than established results. The coverage is mostly large multimodal models conditioned on images, with little on B-rep input and none noticed on hex meshing. Read selectively: the introduction, verification, optimization, CAD and frontier sections.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.15</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.42</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.71</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">1.5</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.39129</span>
   </div>
 </a>
 
@@ -414,58 +362,6 @@
 </a>
 
 <a class="card"
-   href="https://arxiv.org/abs/2612.38800">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.025</span>
-    <span class="card-title">Generates four takes per transcript, scores each with a speech recognizer, keeps the lo...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper studies recognizer-filtered self-training for speech synthesis on five Arabic dialects, two architectures and three base models, and reports lower word error in every setting. It reports negative results for three verifier refinements, including a dialect-trained judge. A controlled test suggests the available checkers do not reliably hear word-initial vowels, which the authors offer as a reason self-training does not fix pronunciation.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>A small controlled example of the best-of-N, filter, fine-tune loop hexgen uses. Transferable checks: score each round with a measure the filter does not use; expect gains to stall after the first round; expect little gain where few samples are kept, which matches part families with low yield; and do not expect the loop to fix defects the verifier cannot see. Those need new training data rather than more self-training.</dd>
-    <dt>Additional context</dt>
-    <dd>The domain is speech and the verifier is noisy, unlike hexgen&#39;s deterministic checks, so the ceiling argument applies only to properties the hexgen verifier omits. The second-round result comes from one model with fixed hyperparameters. Test sets have at most 100 sentences with one seed each. No new algorithm; the recipe follows earlier work, and no code release is mentioned in the text.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.15</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.48</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.52</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">1.5</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.38800</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.39703">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.023</span>
-    <span class="card-title">Mines editing tasks from developer-agent sessions, synthesizes a test per task that mus...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper presents EditRL, agentic reinforcement learning on real editing tasks with a reward requiring both a static type check and an execution-verified synthesized test. It describes a pipeline that builds such tests for most training tasks and documents reward hacks that aggregate reward curves did not show. Ablations report that each signal alone mainly improves the check it rewards, while combining them improves both.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>Supports training on the full conjunction of the frozen verifier&#39;s checks (compiles, runs, quality, fidelity) rather than on one stage: rewarding compile alone would mainly teach compiling. The integrity rules transfer directly to a verifier-in-the-loop run: drop mesher timeouts and crashes instead of scoring them as failures, monitor the undetermined rate because the policy can steer toward it, and penalize trivial programs that satisfy a check without meshing the part. The per-signal ablation is a cheap template for testing which verifier checks carry training signal.</dd>
-    <dt>Additional context</dt>
-    <dd>The setup is a multi-turn LLM agent that can call the type checker, so part of the gain is learned tool use that a single-pass 27M decoder cannot copy without a repair loop. A hexgen program that fails to compile already fails execution, so the static check adds less independent information than in gradually typed languages; the paper says its gains are unmeasured for fully statically checked languages. The model and data are internal and no code link appears in the text. The starting pass rate was already about 70%, so it does not address parts with near-zero valid samples.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.40</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.60</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.52</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">5.5</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.39703</span>
-  </div>
-</a>
-
-<a class="card"
    href="https://arxiv.org/abs/2612.40646">
   <div class="card-head">
     <span class="badge" title="composite RICE score">0.023</span>
@@ -488,32 +384,6 @@
   <div class="card-foot">
     <span class="view">View paper on arXiv →</span>
     <span class="pid">2612.40646</span>
-  </div>
-</a>
-
-<a class="card"
-   href="https://arxiv.org/abs/2612.39531">
-  <div class="card-head">
-    <span class="badge" title="composite RICE score">0.020</span>
-    <span class="card-title">A 29.4M-parameter looped autoregressive transformer encodes each demonstration pair sep...</span>
-  </div>
-  <dl class="fields">
-    <dt>Contributions</dt>
-    <dd>The paper introduces ChromaMirror-Hub with CycleARC, a from-scratch model for ARC that adds reflection-aware and scale-normalized rotary heads, attention-native color matching, and forward-inverse reranking with no extra parameters for the verifier. It reports compute-matched ablations for these parts and a full public evaluation after removing overlapping tasks. It also reports mechanisms that failed, including a copy-pointer, and a diagnosis of overfitting when scaling up.</dd>
-    <dt>Applicable to our work</dt>
-    <dd>The model is close to hexgen in size and is also trained from scratch. Three pieces are worth borrowing: (1) an inverse score, training the same weights to predict B-rep features from a program and ranking samples by forward plus inverse likelihood averaged over pose views, which could order candidates before running the mesher; (2) syntax masking plus branching only at low-margin tokens to diversify best-of-N; (3) packing an equality or adjacency bias into Q and K to keep fast attention in the graph encoder.</dd>
-    <dt>Additional context</dt>
-    <dd>Because hexgen has a cheap deterministic verifier, inverse reranking helps only by saving mesher calls or ordering valid programs; it cannot raise coverage beyond the sampled pool. The isolated reranking gain is small (6 of 400 tasks), and the 30-minute ablations use 40 tasks per split. The copy-pointer failure is for grid tokens and may not carry over to face pointers. Single-author preprint; code is linked but was not checked.</dd>
-  </dl>
-  <div class="chips" aria-label="RICE components">
-    <span class="chip"><span class="chip-k">Impact</span><span class="chip-v">0.25</span></span>
-    <span class="chip"><span class="chip-k">Applicability</span><span class="chip-v">0.54</span></span>
-    <span class="chip"><span class="chip-k">Confidence</span><span class="chip-v">0.68</span></span>
-    <span class="chip"><span class="chip-k">Effort</span><span class="chip-v">4.5</span></span>
-  </div>
-  <div class="card-foot">
-    <span class="view">View paper on arXiv →</span>
-    <span class="pid">2612.39531</span>
   </div>
 </a>
 
